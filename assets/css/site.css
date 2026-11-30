@@ -504,3 +504,12 @@ table.res .yes { color: var(--moss); font-size: 1rem; } table.res .part { color:
 .demos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .demos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .hero-top { grid-template-columns: 1fr; gap: 24px; } }
+/* featured panels: two rows per panel; the wide panel spans both columns */
+.feat.split .srows { display: flex; flex-direction: column; flex: 1; }
+.feat.split.wide { grid-column: 1 / -1; }
+.feat.split.wide .srows { flex-direction: row; }
+.feat.split.wide .srow + .srow { border-top: 0; border-left: 1px solid #263056; }
+.feat.split.wide .srow { flex: 1 1 0; min-width: 0; }
+.srows .srow:first-child { border-top: 0; }
+@media (max-width: 900px) { .feat.split.wide .srows { flex-direction: column; } .feat.split.wide .srow + .srow { border-left: 0; border-top: 1px solid #263056; } }
+.gs-t th { white-space: nowrap; }
