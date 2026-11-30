@@ -513,3 +513,11 @@ table.res .yes { color: var(--moss); font-size: 1rem; } table.res .part { color:
 .srows .srow:first-child { border-top: 0; }
 @media (max-width: 900px) { .feat.split.wide .srows { flex-direction: column; } .feat.split.wide .srow + .srow { border-left: 0; border-top: 1px solid #263056; } }
 .gs-t th { white-space: nowrap; }
+
+.feat.wide { grid-column: 1 / -1; flex-direction: row; }
+.feat.wide .figwrap { flex: 0 0 52%; display: flex; align-items: center; }
+.feat.wide .body { flex: 1; justify-content: center; }
+@media (max-width: 900px) { .feat.wide { flex-direction: column; } .feat.wide .figwrap { flex: none; } }
+/* keep the footer at the bottom of short pages */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+#main { flex: 1 0 auto; }
