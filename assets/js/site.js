@@ -6,7 +6,7 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
-  // Hero demo panels: one pass on load, then hover, focus or tap.
+  // Demo panels: one pass when they scroll into view, then hover, focus or tap.
   var demos = Array.prototype.slice.call(document.querySelectorAll('.demo'));
   if (demos.length) {
     demos.forEach(function (d) {
@@ -17,11 +17,20 @@
       });
     });
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce) {
+    var play = function () {
       demos.forEach(function (d, k) {
-        setTimeout(function () { d.classList.add('on'); }, 600 + k * 900);
-        setTimeout(function () { d.classList.remove('on'); }, 3000 + k * 900);
+        setTimeout(function () { d.classList.add('on'); }, 300 + k * 900);
+        setTimeout(function () { d.classList.remove('on'); }, 2700 + k * 900);
       });
+    };
+    var band = document.querySelector('.demos');
+    if (!reduce && band) {
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); play(); }
+        }, { threshold: 0.35 });
+        io.observe(band);
+      } else { play(); }
     }
   }
 

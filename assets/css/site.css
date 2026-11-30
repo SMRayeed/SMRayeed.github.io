@@ -521,3 +521,18 @@ table.res .yes { color: var(--moss); font-size: 1rem; } table.res .part { color:
 /* keep the footer at the bottom of short pages */
 body { min-height: 100vh; display: flex; flex-direction: column; }
 #main { flex: 1 0 auto; }
+
+/* home layout A: who first, demos introduce the projects */
+.hero-a { padding: 52px 0 56px; }
+.hero-a .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; }
+.hero-a .lede { max-width: 52ch; margin: 20px 0 18px; }
+.hero-a .affil { margin-bottom: 22px; }
+.ha-photo { width: 240px; height: 296px; object-fit: cover; border-radius: 12px; border: 1px solid #2E3C66; }
+.otw-line { display: flex; gap: 10px; align-items: baseline; margin: 22px 0 0; font: 500 .98rem/1.5 var(--display); color: #C3CBE3; max-width: 70ch; }
+.otw-line .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #3DD6F5; box-shadow: 0 0 0 4px rgba(61,214,245,.18); transform: translateY(-1px); }
+.otw-line a { color: #7FDCF0; font-weight: 700; }
+.about-h { font-size: 2rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: 12px; }
+.about .interests { margin-bottom: 20px; }
+.demo-band { background: var(--drawer); border-radius: 10px; padding: 18px 18px 20px; margin-bottom: 28px; }
+.demo-hint { margin: 0 2px 14px; font: 500 .95rem var(--display); color: #98A3C4; }
+@media (max-width: 900px) { .hero-a .wrap { grid-template-columns: 1fr; gap: 28px; } .ha-photo { width: 160px; height: 197px; order: -1; } }
