@@ -1,0 +1,136 @@
+{
+ "updated": "2026-11-30",
+ "profile": "https://scholar.google.com/citations?user=Xv0o0F4AAAAJ",
+ "since_label": "Since 2021",
+ "citations": {
+  "all": 94,
+  "since": 94
+ },
+ "h_index": {
+  "all": 5,
+  "since": 5
+ },
+ "i10_index": {
+  "all": 3,
+  "since": 3
+ },
+ "by_year": [
+  {
+   "year": 2022,
+   "citations": 1
+  },
+  {
+   "year": 2023,
+   "citations": 3
+  },
+  {
+   "year": 2024,
+   "citations": 6
+  },
+  {
+   "year": 2025,
+   "citations": 31
+  },
+  {
+   "year": 2026,
+   "citations": 53
+  }
+ ],
+ "publications": [
+  {
+   "title": "Bdsl47: A complete depth-based bangla sign alphabet and digit dataset",
+   "cited_by": 26,
+   "year": 2023
+  },
+  {
+   "title": "Optimizing image capture for computer vision\u2010powered taxonomic identification and trait recognition of biodiversity specimens",
+   "cited_by": 20,
+   "year": 2025
+  },
+  {
+   "title": "Bangla sign digits recognition using depth information",
+   "cited_by": 10,
+   "year": 2022
+  },
+  {
+   "title": "BeetleVerse: A study on taxonomic classification of ground beetles",
+   "cited_by": 7,
+   "year": 2025
+  },
+  {
+   "title": "Fine-grained taxonomy with vision models: A benchmark on long-tailed and domain-adaptive classification",
+   "cited_by": 7,
+   "year": 2025
+  },
+  {
+   "title": "A continental-scale dataset of ground beetles with high-resolution images and validated morphological trait measurements",
+   "cited_by": 5,
+   "year": 2026
+  },
+  {
+   "title": "Mind the (Data) Gap: Evaluating Vision Systems in Small Data Applications",
+   "cited_by": 4,
+   "year": 2025
+  },
+  {
+   "title": "GZCD: Grevy\u2019s Zebra Census Dataset",
+   "cited_by": 3,
+   "year": 2026
+  },
+  {
+   "title": "BeetleFlow: An Integrative Deep Learning Pipeline for Beetle Image Processing",
+   "cited_by": 3,
+   "year": 2025
+  },
+  {
+   "title": "Mind the gap: Evaluating vision systems in small data applications",
+   "cited_by": 3,
+   "year": 2025
+  },
+  {
+   "title": "CLADE: Category-Level Answering from Deficient Evidence in Retrieval-Augmented Language Models",
+   "cited_by": 1,
+   "year": 2026
+  },
+  {
+   "title": "How Finely Can Vision-Language Models See Biology? Bio-VQA: A Benchmark for Taxonomic, Morphological, Spatial and Individual Reasoning",
+   "cited_by": 1,
+   "year": 2026
+  },
+  {
+   "title": "Identifying and Resolving Pitfalls of Knowledge-Based VQA Benchmarks: Auditing, Repairing, and Augmenting",
+   "cited_by": 1,
+   "year": 2026
+  },
+  {
+   "title": "Carabidae Beetle Processing Pipeline",
+   "cited_by": 1,
+   "year": 2025
+  },
+  {
+   "title": "Animal Re-Identification via Multiview Spatio-Temporal Track Clustering",
+   "cited_by": 1,
+   "year": 2025
+  },
+  {
+   "title": "Hawaii-beetles",
+   "cited_by": 1,
+   "year": 2025
+  },
+  {
+   "title": "LABEL: Literature Asymmetry between Efficacy and Limits in Drug Knowledge and Language Models",
+   "cited_by": 0,
+   "year": 2026
+  },
+  {
+   "title": "From collection trays to AI-ready data: An operational framework for automated batch entomological specimen processing",
+   "cited_by": 0,
+   "year": 2026
+  },
+  {
+   "title": "2018-NEON-beetles",
+   "cited_by": 0,
+   "year": 2025
+  }
+ ]
+}
