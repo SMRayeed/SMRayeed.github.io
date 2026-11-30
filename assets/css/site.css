@@ -541,3 +541,5 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .feat-sep { display: flex; align-items: center; gap: 16px; margin: 40px 0 24px; font: 700 1.15rem var(--display); color: var(--ink); }
 .feat-sep::before, .feat-sep::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 .feat-sep::before { flex: 0 0 28px; }
+
+#featured, #research { scroll-margin-top: 72px; }

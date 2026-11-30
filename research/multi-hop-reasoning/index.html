@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-hop and latent reasoning | S M Rayeed</title>
+<meta name="description" content="Questions whose answer lies beyond the entity in view: a partner the photo never shows, or a hop whose evidence names only the category of the answer.">
+<meta property="og:title" content="Multi-hop and latent reasoning | S M Rayeed">
+<meta property="og:description" content="Questions whose answer lies beyond the entity in view: a partner the photo never shows, or a hop whose evidence names only the category of the answer.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon-sr.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/favicon-sr-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Noto+Sans+Bengali:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=f96ace8226">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav dark"><div class="wrap">
+<a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#121729"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#3DD6F5" stroke-width="2.5" opacity=".9"/><text x="32" y="43" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#F5F7FD">SR</text></svg>S M Rayeed</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav aria-label="Main"><ul id="menu"><li><a href="../../#featured">Featured</a></li><li><a href="../../#research" aria-current=page>Research</a></li><li><a href="../../publications/">Publications</a></li><li><a href="../../datasets/">Datasets</a></li><li><a href="../../cv.pdf">CV</a></li></ul></nav>
+</div></header>
+<main id="main">
+
+<div class="phead"><div class="wrap">
+  <div class="crumbs"><a href="../../">Home</a> / <a href="../../#research">Research</a></div>
+  <h1>Multi-hop and latent reasoning</h1>
+  <p class="intro">Many real questions need more than one fact: recognize an entity, cross a relation to a second entity that is never named, and answer from that second entity. I build benchmarks that trace where models fail along the chain. LateHop asks visual questions about the ecological partner of a pictured species, which lies beyond the frame, and shows that VLMs hold both facts but fail to combine them. PartialHop labels every hop of multi-hop questions as entity-level, category-level or absent, and shows that text naming only the category of the answer makes LLMs answer when they should decline.</p>
+</div></div>
+
+<section style="padding-top:48px"><div class="wrap">
+  <article class="proj" id="latehop"><a class="figlink" href="../../LateHop/" aria-label="Project page: LateHop: Latent Multi-Hop Visual Reasoning Beyond the Frame over Species Interactions and Traits"><span class="hint">Project page</span><img class="figimg" src="../../assets/fig/biohop_fig01.webp" alt="A LateHop question shows only the photo of species A. The model must identify A, follow a GloBI interaction to partner B, which is never shown or named, and read B&#x27;s trait from TraitBank. Photos from TreeOfLife-200M." loading="lazy"></a><div><div class="tags"><span class="tag conf">KDD 2027</span><span class="tag review">In preparation</span><span class="tag first">First author</span></div><h2><a href="../../LateHop/">LateHop: Latent Multi-Hop Visual Reasoning Beyond the Frame over Species Interactions and Traits</a></h2><div class="authors"><b>S M Rayeed</b>, Charles V. Stewart, Yao Ma<br><i class="muted">In preparation for the KDD 2027 Datasets and Benchmarks Track</i></div><p class="sum">Knowledge-based VQA benchmarks ask about the entity in the image, but many questions about organisms concern a partner the photo never shows: the host of this parasite, the plant this bee visits. LateHop joins GloBI interactions, EOL TraitBank traits, the GBIF backbone and TreeOfLife-200M images into 19,547 two-hop questions over 9,314 pictured species, with controlled variants that trace each failure to its hop. Twelve open VLMs score 35.7 to 40.3% closed book, near a 35.3% wording baseline, and six closed models 45.6 to 51.1%. A link probe shows the models hold both facts and fail to combine them, while a BioCLIP-2 and GloBI pipeline and agents with a one-paragraph plan recover most of the gap.</p><div class="linkrow"><a class="lk pp" href="../../LateHop/">Project page</a></div></div></article><article class="proj" id="partialhop"><a class="figlink" href="../../PartialHop/" aria-label="Project page: PartialHop: A Multi-Hop QA Benchmark for Category-Level Evidence"><span class="hint">Project page</span><img class="figimg" src="../../assets/fig/ph_teaser.webp" alt="One question with three versions of its second-hop passage (illustrative). The first hop, imatinib to chronic myeloid leukemia, is entity-level. A category-level passage names the category every option shares, so it cannot tell the options apart." loading="lazy"></a><div><div class="tags"><span class="tag conf">KDD 2027</span><span class="tag review">In preparation</span><span class="tag first">First author</span></div><h2><a href="../../PartialHop/">PartialHop: A Multi-Hop QA Benchmark for Category-Level Evidence</a></h2><div class="authors"><b>S M Rayeed</b>, Charles V. Stewart, Yao Ma<br><i class="muted">In preparation for the KDD 2027 Datasets and Benchmarks Track</i></div><p class="sum">Multi-hop QA benchmarks treat each hop's evidence as present or absent, but text often names only the category of the answer. PartialHop labels every hop of 4,092 two-hop questions in biomedicine, gene pathways, ecology and general knowledge as entity-level, category-level or absent, measured on unedited Wikipedia text. Across nine LLMs, precision falls from 93.5% to 58.9% when the second hop is category-level, and models answer questions they would decline if the evidence were missing. Detectors trained on PartialHop-Large recover the evidence state (macro-F1 up to 89.5), and declining on their signal removes 61% to 71% of wrong answers.</p><div class="linkrow"><a class="lk pp" href="../../PartialHop/">Project page</a></div></div></article>
+  
+  <div style="margin-top:64px"><h2 style="font-size:1.3rem;margin-bottom:12px">Other research areas</h2><div class="linkrow"><a class="lk" href="../../research/knowledge-based-vqa/">Knowledge-based VQA and retrieval</a><a class="lk" href="../../research/visual-question-answering/">Visual question answering for biology</a><a class="lk" href="../../research/ai-for-biodiversity/">AI for biodiversity and conservation</a><a class="lk" href="../../research/sign-language-recognition/">Sign language recognition</a></div></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div>S M Rayeed, PhD student in Computer Science at Rensselaer Polytechnic Institute<br><a href="mailto:rayees@rpi.edu">rayees@rpi.edu</a></div>
+<nav aria-label="Footer"><a href="https://scholar.google.com/citations?user=Xv0o0F4AAAAJ">Google Scholar</a><a href="https://github.com/SMRayeed">GitHub</a><a href="https://www.linkedin.com/in/smrayeed/">LinkedIn</a><a href="https://orcid.org/0000-0001-7173-3429">ORCID</a><a href="../../cv.pdf">CV</a></nav>
+</div></footer>
+<script src="../../assets/js/site.js?v=f96ace8226" defer></script>
+</body>
+</html>

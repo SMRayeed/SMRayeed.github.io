@@ -5,6 +5,9 @@
     var open = nav.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  document.querySelectorAll('#menu a').forEach(function (l) {
+    l.addEventListener('click', function () { nav.classList.remove('open'); if (btn) btn.setAttribute('aria-expanded', 'false'); });
+  });
 
   // Demo panels: one pass when they scroll into view, then hover, focus or tap.
   var demos = Array.prototype.slice.call(document.querySelectorAll('.demo'));
