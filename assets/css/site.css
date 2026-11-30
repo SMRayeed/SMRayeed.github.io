@@ -391,7 +391,8 @@ table.res .yes { color: var(--moss); font-size: 1rem; } table.res .part { color:
 .tfind li { margin: 6px 0; }
 
 .fstack { display: flex; flex-direction: column; gap: 22px; }
-.fstack .feat { flex: 1; }
+.fstack .feat { flex: 1 1 auto; }
+.fstack .feat .figimg { max-height: 230px; object-fit: contain; }
 .feat.stackme .figwrap { padding: 10px; }
 .feat.split { display: flex; flex-direction: column; }
 .srow { flex: 1; }
@@ -468,3 +469,38 @@ table.res .yes { color: var(--moss); font-size: 1rem; } table.res .part { color:
 .rtab tr.base th, .rtab tr.base td { color: var(--muted); font-weight: 400; }
 .rtab tbody tr:last-child th, .rtab tbody tr:last-child td { border-bottom: 0; }
 .rnote { font-size: .9rem; color: var(--muted); margin: 10px 2px 0; }
+
+/* filters: [hidden] must beat display:grid */
+.pub[hidden], .pubgroup[hidden] { display: none !important; }
+.filters + .pubgroup h2 { margin-top: 28px; }
+.pubcount { color: var(--muted); font-size: .95rem; margin: 14px 0 0; }
+
+/* Google Scholar panel in the publications header, laid out like Scholar's own "Cited by" box */
+.phead-gs { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: end; }
+.gs[hidden] { display: none; }
+.gs { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 10px; padding: 12px 14px 10px; color: #E8ECF7; font-size: .86rem; }
+.gs-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font: 700 .9rem var(--display); }
+.gs-link { font: 400 .8rem var(--display); color: #B8C2DE; }
+.gs-t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.gs-t th, .gs-t td { padding: 4px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); text-align: right; font-weight: 400; }
+.gs-t thead th { color: #98A3C4; font-size: .8rem; }
+.gs-t tbody th { text-align: left; color: #C9D1E8; }
+.gs-t td { width: 64px; color: #fff; font-weight: 600; }
+.gs-hist { display: flex; align-items: flex-end; gap: 6px; height: 64px; margin: 12px 0 2px; padding-top: 14px; }
+.gs-hist .yr { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.gs-hist .b { width: 6px; background: #8FB4E8; border-radius: 1px; position: relative; }
+.gs-hist .b span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: .7rem; color: #C9D1E8; padding-bottom: 2px; white-space: nowrap; }
+.gs-hist .y { font-size: .7rem; color: #98A3C4; margin-top: 3px; }
+.gs-upd { margin: 6px 0 0; font-size: .74rem; color: #98A3C4; }
+.citedby { display: inline-block; font: 600 .8rem var(--display); color: var(--muted); white-space: nowrap; }
+@media (max-width: 860px) { .phead-gs { grid-template-columns: 1fr; gap: 20px; } .gs { max-width: 340px; } }
+.gs-t thead th, .gs-t td { padding-left: 12px; }
+.gs-t thead th:first-child { padding-left: 0; }
+
+/* hero: intro row on top, 2 x 3 grid of panels below */
+.hero .wrap { display: block; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-bottom: 36px; }
+.hero-top .otw { margin-top: 0; }
+.demos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .demos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .hero-top { grid-template-columns: 1fr; gap: 24px; } }

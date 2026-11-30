@@ -25,19 +25,60 @@
     }
   }
 
-  // Publication filters
+  // Publication filters: show matching papers, hide empty groups, report the count.
   var fbtns = document.querySelectorAll('.filters button');
+  var applyFilter = function (f) {
+    var n = 0;
+    document.querySelectorAll('.pubgroup').forEach(function (g) {
+      var k = 0;
+      g.querySelectorAll('.pub').forEach(function (li) {
+        var show = f === 'all' || (li.getAttribute('data-f') || '').split(' ').indexOf(f) > -1;
+        li.hidden = !show; if (show) k++;
+      });
+      g.hidden = k === 0; n += k;
+    });
+    var c = document.querySelector('.pubcount');
+    if (c) c.textContent = n + (n === 1 ? ' paper' : ' papers');
+  };
   fbtns.forEach(function (b) {
     b.addEventListener('click', function () {
       fbtns.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
       b.setAttribute('aria-pressed', 'true');
-      var f = b.getAttribute('data-f');
-      document.querySelectorAll('.pubs .pub').forEach(function (li) {
-        var show = f === 'all' || (li.getAttribute('data-f') || '').split(' ').indexOf(f) > -1;
-        li.hidden = !show;
-      });
+      applyFilter(b.getAttribute('data-f'));
     });
   });
+  if (fbtns.length) applyFilter('all');
+
+  // Google Scholar stats (data/scholar.json, refreshed daily by a GitHub Action). Shown exactly as Scholar reports them.
+  var gs = document.querySelector('.gs');
+  if (gs && window.fetch) {
+    fetch(gs.getAttribute('data-src'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
+      if (!d || !d.citations) return;
+      gs.querySelector('.gs-since').textContent = d.since_label || 'Since';
+      gs.querySelectorAll('td[data-k]').forEach(function (td) { td.textContent = d[td.getAttribute('data-k')][td.getAttribute('data-p')]; });
+      var ys = d.by_year || [], max = Math.max.apply(null, ys.map(function (y) { return y.citations; }).concat([1]));
+      var hist = gs.querySelector('.gs-hist');
+      ys.forEach(function (y) {
+        var col = document.createElement('div'); col.className = 'yr'; col.title = y.year + ': ' + y.citations + ' citations';
+        var bar = document.createElement('div'); bar.className = 'b'; bar.style.height = Math.max(1, Math.round(46 * y.citations / max)) + 'px';
+        var v = document.createElement('span'); v.textContent = y.citations; bar.appendChild(v);
+        var lab = document.createElement('div'); lab.className = 'y'; lab.textContent = ys.length > 6 ? "'" + String(y.year).slice(2) : y.year;
+        col.appendChild(bar); col.appendChild(lab); hist.appendChild(col);
+      });
+      if (!ys.length) hist.remove();
+      gs.querySelector('.gs-upd').textContent = 'Updated ' + d.updated;
+      var norm = function (s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+      var pubs = (d.publications || []).map(function (p) { return { t: norm(p.title), c: p.cited_by }; });
+      document.querySelectorAll('.pub[data-title]').forEach(function (li) {
+        var t = norm(li.getAttribute('data-title')), key = t.slice(0, 40);
+        var m = pubs.filter(function (p) { return p.t.slice(0, 40) === key || (p.t.length > 25 && t.indexOf(p.t.slice(0, 30)) === 0); })[0];
+        if (m && m.c > 0) {
+          var s = document.createElement('span'); s.className = 'citedby'; s.textContent = 'Cited by ' + m.c; li.querySelector('.meta').appendChild(s);
+        }
+      });
+      gs.hidden = false;
+    }).catch(function () {});
+  }
 
   // Bio-VQA live demo: a random question, the visitor's answer, then all 18 models.
   var vd = document.querySelector('.vd');

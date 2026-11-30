@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEXAPOD | S M Rayeed</title>
+<meta name="description" content="HEXAPOD studies insect identification from museum specimens to field images across 15 datasets of ground beetles and Lepidoptera: which models to use, what transfers, why lab to field breaks, and what fixes it.">
+<meta property="og:title" content="HEXAPOD | S M Rayeed">
+<meta property="og:description" content="HEXAPOD studies insect identification from museum specimens to field images across 15 datasets of ground beetles and Lepidoptera: which models to use, what transfers, why lab to field breaks, and what fixes it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-sr.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-sr-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Noto+Sans+Bengali:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=1793765243">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav dark"><div class="wrap">
+<a class="brand" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#121729"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#3DD6F5" stroke-width="2.5" opacity=".9"/><text x="32" y="43" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#F5F7FD">SR</text></svg>S M Rayeed</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav aria-label="Main"><ul id="menu"><li><a href="../research/" aria-current=page>Research</a></li><li><a href="../publications/">Publications</a></li><li><a href="../datasets/">Datasets</a></li><li><a href="../cv.pdf">CV</a></li></ul></nav>
+</div></header>
+<main id="main">
+
+<div class="ph"><div class="wrap"><div class="phmain">
+  <div class="crumbs" style="font:600 .92rem var(--display);color:#98A3C4;margin-bottom:18px"><a href="../" style="color:#D3DAEE">Home</a> / <a href="../research/fine-grained-recognition/" style="color:#D3DAEE">Fine-grained visual recognition</a></div>
+  <div class="venue"><span class="tag conf">KDD 2027</span><span class="tag review">In preparation</span><span class="tag first">First author</span></div>
+  <h1>HEXAPOD: Heads, Encoders, X-Dataset Transfer, Adaptation, Prompts, and Out-of-Lab Diagnosis for Insect Identification from Museum Specimens to Field Images</h1>
+  <p class="authors"><b>S M Rayeed</b>, Charles V. Stewart, Alyson East, Sydne Record, Yao Ma</p>
+  <p class="vfull">In preparation for the KDD 2027 AI for Sciences Track</p>
+  <div class="links"></div>
+</div></div></div>
+<div class="wrap teaser"><div style="max-width:780px;margin:0 auto"><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/hx_size.webp" alt="Transfer accuracy by the share of the target image covered by the specimen. Thin lines are pairs with at least 50 small-specimen test images; thick lines are means." loading="lazy"><figcaption>Transfer accuracy by the share of the target image covered by the specimen. Thin lines are pairs with at least 50 small-specimen test images; thick lines are means.</figcaption></figure></div></div>
+
+<section><div class="wrap twocol">
+  <p class="tldr">Museum collections hold millions of expertly identified insect images, but models trained on them break on field photographs. HEXAPOD separates why: specimen size in the frame is the clearest cause, and heads trained on museum photos read the labels and surroundings as well as the insect. Cropping, compositing and re-centering recover much of the loss.</p>
+  <div class="prose">
+    <p>Natural history collections are the largest source of identified insect images, photographed pinned in drawers, in vials or as spread wings. Field photographs show living insects at any size, angle and background. Whether collections can train models for the field decides how useful they are to ecology.</p>
+    <p>HEXAPOD studies two groups with different collection practices, ground beetles (Carabidae) and Lepidoptera, across 15 datasets. It compares encoders and heads within each dataset, measures transfer between every pair, annotates each image with detection and mask models to separate the causes of the lab to field drop, and tests the fixes those causes suggest.</p>
+  </div>
+</div></section>
+
+<section style="background:var(--paper-2)"><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">Study design</h2>
+  <ol class="hopflow"><li><b>15 datasets</b><span>7 ground beetle and 8 Lepidoptera sets, lab and field, audited against BioCLIP 2's training data</span></li><li><b>Encoders and heads</b><span>CLIP, SigLIP, DINOv2, DINOv3 and BioCLIP 2, frozen; prototype, 1-NN, linear and MLP heads</span></li><li><b>Transfer</b><span>Every source and target pair with shared species, with 0, 1, 2 or 5 target images per species</span></li><li><b>Causes</b><span>Specimen size, labels and rulers, viewpoint and resolution, from detection and mask annotations</span></li><li><b>Fixes</b><span>Crop, composite onto field backgrounds, re-center embeddings, LoRA</span></li></ol>
+  <table class="facts" style="margin-top:28px;max-width:900px">
+    <tr><th>Ground beetles</th><td>BioRepository, NHMC, NEON vials, Hawaii pinned and GBIF museum (lab); Insect-1M Carabidae and GBIF field (field); 153,933 images</td></tr>
+    <tr><th>Lepidoptera</th><td>Cambridge Heliconius wings, GBIF museum Heliconius, AMI museum and GBIF museum (lab); AMI field, AMI light traps, GBIF field Heliconius and GBIF field (field); 29,356 images</td></tr>
+    <tr><th>Contamination audit</th><td>Every dataset checked against TreeOfLife-200M, BioCLIP 2's training catalog; 5 are clean and 10 overlap it</td></tr>
+    <tr><th>Transfer protocol</th><td>At least 5 training images per species in the source and 8 in the target; main results on pairs with at least 15 shared species; 3 seeds; splits group images of the same specimen</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">Which models to use</h2>
+  <ol class="find prose" style="max-width:80ch">
+    <li><b>A linear head on DINOv3 is enough.</b> Among encoders not trained on TreeOfLife, DINOv3 is best in both groups, at 89.0% for beetles and 82.3% for Lepidoptera within each dataset. The linear head matches an MLP within 0.8 points everywhere and beats class-mean prototypes by 18 to 34 points for the general encoders (9 to 10 for BioCLIP 2), so species are linearly separable but not compact.</li>
+    <li><b>BioCLIP 2 zero-shot follows species coverage.</b> It names 92.5% of GBIF field beetles and 98.1% of AMI field moths, both in its training data, but 28.0% on the clean BioRepository and NHMC collections. On clean BioRepository images, it reaches 99.3% for species it covers well and 34.0% for others. CLIP names fewer than 10% of species on all but one dataset, and SigLIP at most 39.5%.</li>
+    <li><b>Generative VLMs do not identify these species.</b> Qwen2.5-VL-7B and Qwen3-VL-8B answer four-option questions at 26% to 32% on the beetle collections and Heliconius, where chance is 25%, and name at most 8.7% of beetles.</li>
+  </ol>
+  <div style="margin-top:28px"><div class="rtab-wrap"><table class="rtab"><thead><tr><th>Encoder</th><th>Beetles, proto</th><th>Beetles, 1-NN</th><th>Beetles, linear</th><th>Beetles, MLP</th><th>Lepidoptera, proto</th><th>Lepidoptera, 1-NN</th><th>Lepidoptera, linear</th><th>Lepidoptera, MLP</th></tr></thead><tbody><tr><th>CLIP ViT-L</th><td>44.5</td><td>60.1</td><td>78.2</td><td>78.9</td><td>42.0</td><td>57.7</td><td>73.8</td><td>74.6</td></tr><tr><th>SigLIP SO400M</th><td>55.7</td><td>66.3</td><td>83.2</td><td>83.4</td><td>53.0</td><td>65.1</td><td>79.7</td><td>80.5</td></tr><tr><th>DINOv2 ViT-L</th><td>54.5</td><td>68.7</td><td>85.5</td><td>85.5</td><td>46.3</td><td>67.7</td><td>79.6</td><td>79.9</td></tr><tr><th>DINOv3 ViT-L</th><td>70.6</td><td>77.9</td><td>89.0</td><td>88.6</td><td>54.2</td><td>70.7</td><td>82.3</td><td>83.0</td></tr><tr><th>BioCLIP 2</th><td>79.9</td><td>85.1</td><td>90.2</td><td>89.9</td><td>82.6</td><td>89.2</td><td>91.3</td><td>91.5</td></tr></tbody></table></div><p class="rnote">Heads on frozen embeddings, within each dataset, mean over datasets. Accuracy (%). Most datasets overlap BioCLIP 2's training data.</p></div>
+  <div style="margin-top:24px;max-width:760px"><div class="rtab-wrap"><table class="rtab"><thead><tr><th>Dataset</th><th>Domain</th><th>In BioCLIP 2 training</th><th>Zero-shot accuracy</th></tr></thead><tbody><tr><th>GBIF field beetles</th><td>Field</td><td>Seen</td><td>92.5</td></tr><tr><th>AMI field moths</th><td>Field</td><td>Seen</td><td>98.1</td></tr><tr><th>BioRepository</th><td>Lab</td><td>Clean</td><td>28.0</td></tr><tr><th>NHMC</th><td>Lab</td><td>Clean</td><td>28.0</td></tr><tr><th>Insect-1M beetles</th><td>Field</td><td>Clean</td><td>36.1</td></tr></tbody></table></div><p class="rnote">BioCLIP 2 zero-shot naming with scientific names as prompts (%). Seen: the dataset overlaps TreeOfLife-200M, BioCLIP 2's training catalog.</p></div>
+  <div style="margin-top:24px"><div class="rtab-wrap"><table class="rtab"><thead><tr><th>Dataset</th><th>Qwen2.5-VL-7B, 4 options</th><th>Species</th><th>Genus</th><th>Qwen3-VL-8B, 4 options</th><th>Species</th><th>Genus</th></tr></thead><tbody><tr><th>BioRepository</th><td>30.7</td><td>1.2</td><td>26.7</td><td>28.6</td><td>1.1</td><td>35.0</td></tr><tr><th>NHMC</th><td>26.3</td><td>2.2</td><td>28.2</td><td>26.9</td><td>2.5</td><td>33.9</td></tr><tr><th>Insect-1M beetles</th><td>30.6</td><td>0.5</td><td>20.1</td><td>31.2</td><td>1.5</td><td>30.9</td></tr><tr><th>GBIF field beetles</th><td>31.8</td><td>8.7</td><td>31.0</td><td>42.5</td><td>7.0</td><td>43.8</td></tr><tr><th>Cambridge Heliconius</th><td>29.9</td><td>1.0</td><td>11.2</td><td>29.7</td><td>1.0</td><td>6.3</td></tr><tr><th>GBIF field Heliconius</th><td>31.8</td><td>5.2</td><td>29.7</td><td>32.1</td><td>3.7</td><td>20.6</td></tr><tr><th>AMI museum</th><td>61.5</td><td>14.7</td><td>20.7</td><td>59.5</td><td>13.6</td><td>19.1</td></tr><tr><th>AMI field</th><td>61.4</td><td>22.4</td><td>32.2</td><td>60.5</td><td>13.2</td><td>26.0</td></tr><tr><th>AMI traps</th><td>49.9</td><td>11.8</td><td>18.4</td><td>49.9</td><td>5.6</td><td>14.6</td></tr></tbody></table></div><p class="rnote">Generative VLMs naming the specimen: four options with three same-genus distractors (chance 25%), and open answers scored at species and genus level. Accuracy (%).</p></div>
+</div></section>
+
+<section style="background:var(--paper-2)"><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">What transfers</h2>
+  <ol class="find prose" style="max-width:80ch">
+    <li><b>Crossing from lab to field costs most.</b> With no target images, field to field transfers best for every encoder, and lab to field is among the lowest kinds of pair. DINOv3 reaches 55.7% from lab to field beetles and 23.3% for Lepidoptera, while it reaches 81% to 100% on the same species within the lab sources.</li>
+    <li><b>Collections matter most when field images are scarce.</b> With one field image per species, adding the collection raises accuracy by 20.4 points for beetles and 15.8 for Lepidoptera. With five, the gain falls to 6.6 and 3.1.</li>
+    <li><b>Re-centering costs nothing and helps.</b> Subtracting each dataset's mean embedding, with no target labels, adds 4.6 points for beetles and 8.0 for Lepidoptera on average.</li>
+  </ol>
+  <div class="twocol" style="margin-top:28px"><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/hx_shift.webp" alt="Transfer with no target images (linear head), mean over pairs of each kind with at least 15 shared species. F is field and L is lab." loading="lazy"><figcaption>Transfer with no target images (linear head), mean over pairs of each kind with at least 15 shared species. F is field and L is lab.</figcaption></figure><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/hx_source.webp" alt="Accuracy gained by training on the source collection in addition to k target images per species, compared with the k target images alone. Lines are means over pairs, bands the interquartile range." loading="lazy"><figcaption>Accuracy gained by training on the source collection in addition to k target images per species, compared with the k target images alone. Lines are means over pairs, bands the interquartile range.</figcaption></figure></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">Why lab to field breaks</h2>
+  <ol class="find prose" style="max-width:80ch">
+    <li><b>Specimen size is the clearest single cause.</b> Mean transfer accuracy falls from 59.1% for large specimens to 33.0% for specimens under a tenth of the image in beetles, and from 26.6% to 9.1% in Lepidoptera. Placing BioRepository specimens at 35% of the frame drops DINOv3 from 86.8% to 48.5%.</li>
+    <li><b>Heads read museum labels.</b> Labels, rulers or color charts appear in 94% to 98% of GBIF, AMI and Cambridge museum photos and in under 13% of field photos. Blurring them costs SigLIP 18 to 42 points within dataset, and with the insect painted out, heads still name the species at 36% to 83%, against chance of 2% or less.</li>
+    <li><b>The label shortcut inflates museum accuracy but transfers little.</b> Blurring source labels changes lab to field accuracy by 1.3 points for beetles and 0.5 for Lepidoptera on average.</li>
+    <li><b>Viewpoint matters for Lepidoptera; resolution does not.</b> Within Cambridge Heliconius, training on the upper side and testing on the underside costs 36 to 38 points for general encoders. Downsampling the source to the target resolution lowers lab to field accuracy by 3.8 points for beetles and 1.0 for Lepidoptera, so it does not explain the drop.</li>
+  </ol>
+  <div style="margin-top:28px"><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/hx_labels.webp" alt="What heads read besides the insect: (a) accuracy lost when labels, rulers and color charts are blurred at test time, (b) accuracy with the whole insect painted out. Vial and field datasets are shaded." loading="lazy"><figcaption>What heads read besides the insect: (a) accuracy lost when labels, rulers and color charts are blurred at test time, (b) accuracy with the whole insect painted out. Vial and field datasets are shaded.</figcaption></figure></div>
+  <div style="margin-top:28px;max-width:1000px"><div class="rtab-wrap"><table class="rtab"><thead><tr><th>Test set</th><th>Unchanged</th><th>Rotated 180</th><th>Scale 60%</th><th>Scale 35%</th><th>Occluded 20%</th><th>Occluded 40%</th></tr></thead><tbody><tr><th>BioRepository</th><td>86.8</td><td>73.8</td><td>77.6</td><td>48.5</td><td>80.7</td><td>59.3</td></tr><tr><th>GBIF museum beetles</th><td>83.5</td><td>53.7</td><td>62.4</td><td>37.2</td><td>74.3</td><td>39.4</td></tr><tr><th>Cambridge Heliconius</th><td>85.2</td><td>57.3</td><td>63.3</td><td>26.7</td><td>76.0</td><td>53.6</td></tr><tr><th>GBIF museum Lepidoptera</th><td>84.8</td><td>64.3</td><td>67.7</td><td>43.0</td><td>76.7</td><td>63.8</td></tr></tbody></table></div><p class="rnote">Factor test with DINOv3: a linear head trained on unchanged lab images, tested on changed ones. Scale places the specimen at the given share of the frame; occlusion hides the given share of the specimen. Accuracy (%).</p></div>
+</div></section>
+
+<section style="background:var(--paper-2)"><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">What fixes it</h2>
+  <ol class="find prose" style="max-width:80ch">
+    <li><b>Crop, then composite.</b> Cropping both sides to the specimen adds 7.6 points from lab to field for beetles and 5.7 for Lepidoptera. Adding source specimens pasted onto field backgrounds raises the gains to 10.6 and 9.8. Where specimens are small in the field, cropping alone adds about 20 points.</li>
+    <li><b>LoRA helps general encoders on Lepidoptera, not beetles.</b> LoRA on DINOv3 adds 3.3 to 35.8 points on every Lepidoptera pair; on beetles it changes accuracy by −12.2 to +3.5 points.</li>
+    <li><b>BioCLIP 2 needs no edits.</b> It gains little from any intervention and loses from most, so the recipe is for general encoders.</li>
+    <li><b>Recipe.</b> For a general encoder, crop specimens and blur labels, composite them onto field backgrounds, re-center each dataset, fit a linear head, and with a few field images, add them and fine-tune with LoRA. With BioCLIP 2, use the images unchanged.</li>
+  </ol>
+</div></section>
+<section><div class="wrap"><h2 style="font-size:1.9rem;font-weight:800;margin-bottom:10px">Related work</h2><ol class="pubs"><li class="pub" data-f="workshop first" data-title="Fine-Grained Beetle Taxonomy with Vision Models: A Benchmark on Long-Tailed and Domain-Adaptive Classification"><div class="meta"><span class="tag workshop">ICCV 2025 Workshop</span><span class="tag first">First author</span></div><div><h3><a href="../Fine-grained-taxonomic-identificaiton/">Fine-Grained Beetle Taxonomy with Vision Models: A Benchmark on Long-Tailed and Domain-Adaptive Classification</a></h3><div class="authors"><b>S M Rayeed</b>, Alyson East, Samuel Stevens, Sydne Record, Charles V. Stewart</div><div class="vfull">ICCV 2025 Workshop on Computer Vision for Ecology (CV4E)</div><div class="linkrow"><a class="lk pp" href="../Fine-grained-taxonomic-identificaiton/">Project page</a><a class="lk" href="https://openaccess.thecvf.com/content/ICCV2025W/CV4E/papers/Rayeed_Fine-Grained_Beetle_Taxonomy_with_Vision_Models_A_Benchmark_on_Long-Tailed_ICCVW_2025_paper.pdf">Paper</a><a class="lk" href="https://openaccess.thecvf.com/content/ICCV2025W/CV4E/supplemental/Rayeed_Fine-Grained_Beetle_Taxonomy_ICCVW_2025_supplemental.pdf">Supplement</a></div></div></li><li class="pub" data-f="workshop first" data-title="BeetleVerse: A study on taxonomic classification of ground beetles"><div class="meta"><span class="tag workshop">CVPR 2025 Workshop</span><span class="tag first">First author</span></div><div><h3><a href="https://drive.google.com/file/d/1dPLy6RVQNy0d_a09L2i8QfO8_UsQ6ZZN/view">BeetleVerse: A study on taxonomic classification of ground beetles</a></h3><div class="authors"><b>S M Rayeed</b>, Alyson East, Samuel Stevens, Sydne Record, Charles V. Stewart</div><div class="vfull">CVPR 2025 Workshop on CV4Animals</div><div class="linkrow"><a class="lk" href="https://drive.google.com/file/d/1dPLy6RVQNy0d_a09L2i8QfO8_UsQ6ZZN/view">Paper</a><a class="lk" href="https://arxiv.org/abs/2504.13393">arXiv</a><a class="lk" href="https://drive.google.com/file/d/1MAKbet984Q1e6P4XoqW13TiLNJDSZq-Y/view?usp=sharing">Poster</a></div></div></li><li class="pub" data-f="workshop" data-title="Mind the (Data) Gap: Evaluating Vision Systems in Small Data Applications"><div class="meta"><span class="tag workshop">NeurIPS 2025 Workshop</span></div><div><h3><a href="https://openreview.net/pdf?id=lw8nSUiDtK">Mind the (Data) Gap: Evaluating Vision Systems in Small Data Applications</a></h3><div class="authors">Samuel Stevens, Jenna Kline, <b>S M Rayeed</b></div><div class="vfull">NeurIPS 2025 Workshop on Imageomics</div><div class="linkrow"><a class="lk" href="https://openreview.net/pdf?id=lw8nSUiDtK">Paper</a><a class="lk" href="https://arxiv.org/abs/2504.06486">arXiv</a><a class="lk" href="https://github.com/samuelstevens/mindthegap">Code</a></div></div></li></ol></div></section>
+</main>
+<footer><div class="wrap">
+<div>S M Rayeed, PhD student in Computer Science at Rensselaer Polytechnic Institute<br><a href="mailto:rayees@rpi.edu">rayees@rpi.edu</a></div>
+<nav aria-label="Footer"><a href="https://scholar.google.com/citations?user=Xv0o0F4AAAAJ">Google Scholar</a><a href="https://github.com/SMRayeed">GitHub</a><a href="https://www.linkedin.com/in/smrayeed/">LinkedIn</a><a href="https://orcid.org/0000-0001-7173-3429">ORCID</a><a href="../cv.pdf">CV</a></nav>
+</div></footer>
+<script src="../assets/js/site.js?v=1793765243" defer></script>
+</body>
+</html>

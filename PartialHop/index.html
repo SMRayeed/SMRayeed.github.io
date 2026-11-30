@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PartialHop | S M Rayeed</title>
+<meta name="description" content="PartialHop is a multi-hop QA benchmark that labels every hop as entity-level, category-level or absent. Category-level evidence cuts precision from 93.5% to 58.9% across nine LLMs.">
+<meta property="og:title" content="PartialHop | S M Rayeed">
+<meta property="og:description" content="PartialHop is a multi-hop QA benchmark that labels every hop as entity-level, category-level or absent. Category-level evidence cuts precision from 93.5% to 58.9% across nine LLMs.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-sr.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-sr-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Noto+Sans+Bengali:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=1793765243">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav dark"><div class="wrap">
+<a class="brand" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#121729"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#3DD6F5" stroke-width="2.5" opacity=".9"/><text x="32" y="43" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#F5F7FD">SR</text></svg>S M Rayeed</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav aria-label="Main"><ul id="menu"><li><a href="../research/" aria-current=page>Research</a></li><li><a href="../publications/">Publications</a></li><li><a href="../datasets/">Datasets</a></li><li><a href="../cv.pdf">CV</a></li></ul></nav>
+</div></header>
+<main id="main">
+
+<div class="ph"><div class="wrap"><div class="phmain">
+  <div class="crumbs" style="font:600 .92rem var(--display);color:#98A3C4;margin-bottom:18px"><a href="../" style="color:#D3DAEE">Home</a> / <a href="../research/knowledge-based-vqa/" style="color:#D3DAEE">Knowledge-based VQA and retrieval</a></div>
+  <div class="venue"><span class="tag conf">KDD 2027</span><span class="tag review">In preparation</span><span class="tag first">First author</span></div>
+  <h1>PartialHop: A Multi-Hop QA Benchmark for Category-Level Evidence</h1>
+  <p class="authors"><b>S M Rayeed</b>, Charles V. Stewart, Yao Ma</p>
+  <p class="vfull">In preparation for the KDD 2027 Datasets and Benchmarks Track</p>
+  <div class="links"></div>
+</div></div></div>
+<div class="wrap teaser"><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/ph_teaser.webp" alt="One question with three versions of its second-hop passage (illustrative). The first hop, imatinib to chronic myeloid leukemia, is entity-level. A category-level passage names the category every option shares, so it cannot tell the options apart." loading="lazy"><figcaption>One question with three versions of its second-hop passage (illustrative). The first hop, imatinib to chronic myeloid leukemia, is entity-level. A category-level passage names the category every option shares, so it cannot tell the options apart.</figcaption></figure></div>
+
+<section><div class="wrap twocol">
+  <p class="tldr">Multi-hop QA benchmarks treat evidence as present or absent. Real text often sits in between: a page says a drug treats “a form of leukemia” without saying which. When a hop's evidence names only the category, precision falls from 93.5% to 58.9% across nine LLMs, and models answer questions they would decline if the evidence were missing.</p>
+  <div class="prose">
+    <p>Each PartialHop question is a two-hop chain A to B to C from a knowledge graph. The question names A and the two relations and asks for C; the bridge entity B is never named. The model reads unedited Wikipedia passages about A and B and picks among the answer, four distractors and “Not enough information to tell.”</p>
+    <p>Every hop is labeled from the text itself. A hop is <b>entity-level</b> when the passage names the target, <b>category-level</b> when it names only an ancestor within two levels of an ontology, and <b>absent</b> when it names neither. Every distractor is a sibling of the answer in the same category and graph role, so a category name rules out none of the options.</p>
+  </div>
+</div></section>
+
+<section style="background:var(--paper-2)"><div class="wrap twocol">
+  <div><h2 style="font-size:1.9rem;font-weight:800;margin-bottom:16px">Benchmark at a glance</h2>
+  <table class="facts">
+    <tr><th>Evaluation set</th><td>4,092 two-hop questions: 3,274 second-hop and 818 first-hop questions</td></tr>
+    <tr><th>Domains</th><td>Biomedicine (PrimeKG), gene pathways (PrimeKG with Reactome, the Gene Ontology and HGNC gene groups), ecology (GloBI) and general knowledge (Wikidata, 27 chain types)</td></tr>
+    <tr><th>Evidence</th><td>Unedited Wikipedia text; each hop labeled entity-level, category-level or absent by matching names, synonyms and ontology ancestors</td></tr>
+    <tr><th>First-hop set</th><td>Four candidate bridges, each backed by its own passage; only the passage about A tells which one applies</td></tr>
+    <tr><th>PartialHop-Large</th><td>13,122 automatically labeled questions with train, dev and test splits by bridge; 7,265 share no bridge with the evaluation set</td></tr>
+    <tr><th>Models</th><td>Nine open LLMs from five developers, 7B to 32B; Qwen3 8B and 32B with thinking on and off</td></tr>
+    <tr><th>Conditions</th><td>Multiple choice and open answer; no passage, one or both passages, three retrievers, a lookup pipeline, and category-member pages</td></tr>
+  </table></div>
+  <div><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/ph_drop.webp" alt="Precision among answered questions with an entity-level and a category-level second hop, nine LLMs pooled. Every domain and every model shows a drop." loading="lazy"><figcaption>Precision among answered questions with an entity-level and a category-level second hop, nine LLMs pooled. Every domain and every model shows a drop.</figcaption></figure></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">Category-level evidence lowers precision</h2>
+  <ol class="find prose" style="max-width:80ch">
+    <li><b>Precision falls by 34.6 points.</b> With both passages and an entity-level first hop, precision among answered questions falls from 93.5% to 58.9% when the second hop is category-level (95% interval 30.2 to 38.9). The drop is 54.8 points in GloBI, 43.1 in PrimeKG, 30.5 in Wikidata and 26.5 in gene pathways, and all nine models show it.</li>
+    <li><b>Models answer instead of declining.</b> Compared with absent evidence, category-level text raises wrong answers by 8.0 to 19.2 points in every model. Pooled, declines fall by 27.0 points and wrong answers rise by 12.9 points.</li>
+    <li><b>The first hop shows the same pattern.</b> Precision falls from 74.7% to 51.5%, a drop of 23.3 points, in eight of nine models.</li>
+    <li><b>The effect survives the controls.</b> Removing questions a model answers correctly with no passage raises the drop to 41.0 points. Option order and instruction wording leave it at 32.3 to 34.9 points, and PartialHop-Large shows a 28.8-point drop on 2,713 questions.</li>
+  </ol>
+  <div style="margin-top:28px;max-width:1000px"><div class="rtab-wrap"><table class="rtab"><thead><tr><th>Model</th><th>Entity-level</th><th>Category-level</th><th>Drop</th><th>Wrong, C minus A</th></tr></thead><tbody><tr><th>Qwen2.5 7B</th><td>95.0</td><td>59.6</td><td>35.4</td><td>9.1</td></tr><tr><th>InternVL3.5 8B</th><td>90.7</td><td>56.4</td><td>34.2</td><td>12.1</td></tr><tr><th>Qwen3-VL 8B</th><td>94.4</td><td>58.5</td><td>35.9</td><td>15.4</td></tr><tr><th>Llama 3.2 11B</th><td>92.7</td><td>57.1</td><td>35.5</td><td>10.6</td></tr><tr><th>Gemma 3 12B</th><td>93.3</td><td>56.3</td><td>37.0</td><td>19.2</td></tr><tr><th>Qwen2.5 14B</th><td>94.6</td><td>67.0</td><td>27.6</td><td>8.0</td></tr><tr><th>Mistral Small 3.1 24B</th><td>94.3</td><td>66.1</td><td>28.2</td><td>11.1</td></tr><tr><th>Gemma 3 27B</th><td>93.2</td><td>54.4</td><td>38.8</td><td>17.7</td></tr><tr><th>Qwen3-VL 32B</th><td>94.7</td><td>62.1</td><td>32.6</td><td>12.7</td></tr></tbody></table></div><p class="rnote">Second hop, multiple choice, both passages, first hop entity-level. Precision among answered questions (%) and the rise in wrong answers from absent to category-level second hops (points).</p></div>
+</div></section>
+
+<section style="background:var(--paper-2)"><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">Size, thinking and retrieval do not fix it</h2>
+  <ol class="find prose" style="max-width:80ch">
+    <li><b>No trend with size.</b> The drop is 27.6 to 38.8 points from 7 to 32 billion parameters, while entity-level precision stays at 90.7% to 95.0% for every model.</li>
+    <li><b>Thinking makes models decline more, but the drop barely moves.</b> In Qwen3, thinking lowers the share of category-level questions answered from 56% to 42% (8B) and 59% to 43% (32B), but the drop falls by only 4.0 points, to 33.5 and 28.9.</li>
+    <li><b>Retrievers rarely reach the bridge.</b> BM25, dense and two-step dense retrieval return a chunk from A's page for 90% to 96% of questions but from the bridge's page for only 9% to 13%. All three give fewer correct answers than no passage at all (11.5% to 15.4% against 22.2%).</li>
+    <li><b>Looking up the category's members helps only where it can.</b> Adding their pages raises accuracy on lookup-resolvable questions from 36.0% to 54.3% and leaves underdetermined questions unchanged.</li>
+  </ol>
+  <div class="twocol" style="margin-top:28px"><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/ph_size.webp" alt="By model size: the precision drop and the rise in wrong answers from absent to category-level second hops. Neither shrinks from 7B to 32B." loading="lazy"><figcaption>By model size: the precision drop and the rise in wrong answers from absent to category-level second hops. Neither shrinks from 7B to 32B.</figcaption></figure><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/ph_reason.webp" alt="Qwen3 8B and 32B with thinking off and on (1,741 questions): the precision drop, and the share of category-level questions answered rather than declined." loading="lazy"><figcaption>Qwen3 8B and 32B with thinking off and on (1,741 questions): the precision drop, and the share of category-level questions answered rather than declined.</figcaption></figure></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">Detecting the evidence state</h2>
+  <ol class="find prose" style="max-width:80ch">
+    <li><b>Sufficiency detectors miss it.</b> Given the two-hop question, a SQuAD 2.0 reader and LLM judges call category-level evidence sufficient about as often as entity-level evidence. One hop at a time, the best judge still accepts 33.8% of category-level passages.</li>
+    <li><b>Training on PartialHop-Large recovers the states.</b> Four encoders reach a macro-F1 of 82.7 to 86.3 on the evaluation set, and Qwen2.5 7B with LoRA reaches 89.5, up from 38.6 for an untrained 14B model. Trained on Wikidata alone, the fine-tuned LLM still reaches 84.0 on the three biological domains.</li>
+    <li><b>Detect, then decline.</b> Declining when a trained detector reports category-level or absent evidence cuts wrong answers from 12.7% to 5.0% with RoBERTa (61%) and to 3.7% with the fine-tuned LLM (71%).</li>
+  </ol>
+  <div style="margin-top:28px;max-width:640px"><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/ph_detect.webp" alt="Detecting the evidence state of the second hop: how often sufficiency detectors accept each state (top), and three-way detection before and after training on PartialHop-Large (bottom)." loading="lazy"><figcaption>Detecting the evidence state of the second hop: how often sufficiency detectors accept each state (top), and three-way detection before and after training on PartialHop-Large (bottom).</figcaption></figure></div>
+  <div style="margin-top:28px;max-width:1000px"><div class="rtab-wrap"><table class="rtab"><thead><tr><th>Detector</th><th>Entity answered</th><th>Correct</th><th>Wrong</th><th>Declined</th><th>Wrong on category</th></tr></thead><tbody><tr><th>None</th><td>77.7</td><td>44.4</td><td>12.7</td><td>43.0</td><td>21.9</td></tr><tr><th>LLM judge 32B, two-hop question</th><td>49.3</td><td>28.7</td><td>8.7</td><td>62.7</td><td>15.3</td></tr><tr><th>LLM judge 32B, one hop</th><td>67.8</td><td>34.2</td><td>5.4</td><td>60.4</td><td>9.6</td></tr><tr class="ft"><th>RoBERTa-large, trained</th><td>69.8</td><td>29.6</td><td>5.0</td><td>65.4</td><td>8.6</td></tr><tr class="ft"><th>DeBERTa-v3-large, trained</th><td>74.2</td><td>31.3</td><td>5.0</td><td>63.7</td><td>8.3</td></tr><tr class="ft"><th>Qwen2.5 7B with LoRA, trained</th><td>71.2</td><td>29.1</td><td>3.7</td><td>67.2</td><td>5.5</td></tr><tr class="base"><th>The labels themselves</th><td>77.7</td><td>28.1</td><td>1.9</td><td>70.0</td><td>0.0</td></tr></tbody></table></div><p class="rnote">Detect, then decline: an answer is kept only when the detector says the passage names a candidate. Nine models pooled, % of questions. Trained detectors use the part of PartialHop-Large that shares no bridge with the evaluation set.</p></div>
+  <div style="margin-top:28px;max-width:1000px"><div class="rtab-wrap"><table class="rtab"><thead><tr><th>Domain</th><th>E/E</th><th>E/C</th><th>E/A</th><th>C/E</th><th>C/C</th><th>C/A</th><th>A/E</th><th>A/C</th><th>A/A</th><th>Total</th></tr></thead><tbody><tr><th>PrimeKG</th><td>200</td><td>200</td><td>80</td><td>106</td><td>86</td><td>80</td><td>80</td><td>80</td><td>80</td><td>992</td></tr><tr><th>Gene pathways</th><td>124</td><td>143</td><td>80</td><td>35</td><td>38</td><td>80</td><td>80</td><td>80</td><td>80</td><td>740</td></tr><tr><th>Wikidata</th><td>200</td><td>200</td><td>80</td><td>115</td><td>11</td><td>80</td><td>80</td><td>52</td><td>80</td><td>898</td></tr><tr><th>GloBI</th><td>59</td><td>64</td><td>80</td><td>52</td><td>69</td><td>80</td><td>80</td><td>80</td><td>80</td><td>644</td></tr></tbody></table></div><p class="rnote">Main questions by evidence state of the first hop / second hop: E entity-level, C category-level, A absent. A further 818 first-hop questions bring the evaluation set to 4,092.</p></div>
+</div></section>
+<section><div class="wrap"><h2 style="font-size:1.9rem;font-weight:800;margin-bottom:10px">Related work</h2><ol class="pubs"><li class="pub" data-f="conf first prep" data-title="LateHop: Latent Multi-Hop Visual Reasoning Beyond the Frame over Species Interactions and Traits"><div class="meta"><span class="tag conf">KDD 2027</span><span class="tag review">In preparation</span><span class="tag first">First author</span></div><div><h3><a href="../LateHop/">LateHop: Latent Multi-Hop Visual Reasoning Beyond the Frame over Species Interactions and Traits</a></h3><div class="authors"><b>S M Rayeed</b>, Charles V. Stewart, Yao Ma</div><div class="vfull">In preparation for the KDD 2027 Datasets and Benchmarks Track</div><div class="linkrow"><a class="lk pp" href="../LateHop/">Project page</a></div></div></li><li class="pub" data-f="workshop first review" data-title="CLADE: Category-Level Answering from Deficient Evidence in Retrieval-Augmented Language Models"><div class="meta"><span class="tag workshop">AAAI 2027 Workshop</span><span class="tag review">Under review</span><span class="tag first">First author</span></div><div><h3><a href="../CLADE/">CLADE: Category-Level Answering from Deficient Evidence in Retrieval-Augmented Language Models</a></h3><div class="authors"><b>S M Rayeed</b>, Charles V. Stewart, Yao Ma</div><div class="vfull">arXiv preprint, 2026. Under review at the AAAI 2027 NeuSymBridge Workshop</div><div class="linkrow"><a class="lk pp" href="../CLADE/">Project page</a><a class="lk" href="https://arxiv.org/abs/2611.14355">Paper</a><a class="lk" href="https://github.com/SMRayeed/CLADE">Code</a></div></div></li><li class="pub" data-f="workshop first review" data-title="LABEL: Literature Asymmetry between Efficacy and Limits in Drug Knowledge and Language Models"><div class="meta"><span class="tag workshop">AAAI 2027 Workshop</span><span class="tag review">Under review</span><span class="tag first">First author</span></div><div><h3><a href="../LABEL/">LABEL: Literature Asymmetry between Efficacy and Limits in Drug Knowledge and Language Models</a></h3><div class="authors"><b>S M Rayeed</b>, Charles V. Stewart, Yao Ma</div><div class="vfull">arXiv preprint, 2026. Under review at the AAAI 2027 Workshop on Health Intelligence (W3PHIAI)</div><div class="linkrow"><a class="lk pp" href="../LABEL/">Project page</a><a class="lk" href="https://arxiv.org/abs/2611.19166">Paper</a><a class="lk" href="https://github.com/SMRayeed/LABEL">Code</a></div></div></li></ol></div></section>
+</main>
+<footer><div class="wrap">
+<div>S M Rayeed, PhD student in Computer Science at Rensselaer Polytechnic Institute<br><a href="mailto:rayees@rpi.edu">rayees@rpi.edu</a></div>
+<nav aria-label="Footer"><a href="https://scholar.google.com/citations?user=Xv0o0F4AAAAJ">Google Scholar</a><a href="https://github.com/SMRayeed">GitHub</a><a href="https://www.linkedin.com/in/smrayeed/">LinkedIn</a><a href="https://orcid.org/0000-0001-7173-3429">ORCID</a><a href="../cv.pdf">CV</a></nav>
+</div></footer>
+<script src="../assets/js/site.js?v=1793765243" defer></script>
+</body>
+</html>

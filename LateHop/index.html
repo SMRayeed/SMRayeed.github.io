@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LateHop | S M Rayeed</title>
+<meta name="description" content="LateHop is a knowledge-based VQA benchmark where the answer is a trait of an ecological partner the photo never shows. Open VLMs score near a wording baseline; they hold both facts but fail to combine them.">
+<meta property="og:title" content="LateHop | S M Rayeed">
+<meta property="og:description" content="LateHop is a knowledge-based VQA benchmark where the answer is a trait of an ecological partner the photo never shows. Open VLMs score near a wording baseline; they hold both facts but fail to combine them.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon-sr.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-sr-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Noto+Sans+Bengali:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=1793765243">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav dark"><div class="wrap">
+<a class="brand" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#121729"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#3DD6F5" stroke-width="2.5" opacity=".9"/><text x="32" y="43" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#F5F7FD">SR</text></svg>S M Rayeed</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav aria-label="Main"><ul id="menu"><li><a href="../research/" aria-current=page>Research</a></li><li><a href="../publications/">Publications</a></li><li><a href="../datasets/">Datasets</a></li><li><a href="../cv.pdf">CV</a></li></ul></nav>
+</div></header>
+<main id="main">
+
+<div class="ph"><div class="wrap"><div class="phmain">
+  <div class="crumbs" style="font:600 .92rem var(--display);color:#98A3C4;margin-bottom:18px"><a href="../" style="color:#D3DAEE">Home</a> / <a href="../research/knowledge-based-vqa/" style="color:#D3DAEE">Knowledge-based VQA and retrieval</a></div>
+  <div class="venue"><span class="tag conf">KDD 2027</span><span class="tag review">In preparation</span><span class="tag first">First author</span></div>
+  <h1>LateHop: Latent Multi-Hop Visual Reasoning Beyond the Frame over Species Interactions and Traits</h1>
+  <p class="authors"><b>S M Rayeed</b>, Charles V. Stewart, Yao Ma</p>
+  <p class="vfull">In preparation for the KDD 2027 Datasets and Benchmarks Track</p>
+  <div class="links"></div>
+</div></div></div>
+<div class="wrap teaser"><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/biohop_fig01.webp" alt="A LateHop question shows only the photo of species A. The model must identify A, follow a GloBI interaction to partner B, which is never shown or named, and read B&#x27;s trait from TraitBank. Photos from TreeOfLife-200M." loading="lazy"><figcaption>A LateHop question shows only the photo of species A. The model must identify A, follow a GloBI interaction to partner B, which is never shown or named, and read B's trait from TraitBank. Photos from TreeOfLife-200M.</figcaption></figure></div>
+
+<section><div class="wrap twocol">
+  <p class="tldr">LateHop shows a photo of one species and asks about a trait of its ecological partner, which lies beyond the frame and is never named. Open VLMs answer near a wording baseline. They hold both facts but fail to combine them; a graph route over GloBI, or an agent with a one-paragraph plan, recovers most of the gap.</p>
+  <div class="prose">
+    <p>Knowledge-based VQA benchmarks such as E-VQA and InfoSeek ask about the entity in the image. Many real questions about organisms concern a different organism: how much the host of this parasite weighs, or when the plant this bee visits is in bloom.</p>
+    <p>Answering takes three steps: recognize species A, follow an ecological interaction to partner B, and read B's trait. B is named neither in the question nor in the options, so the model must reach it latently. Controlled variants of every question replace the photo with A's name or only its kind, supply the partner, or ask about B directly, so each failure can be traced to the hop where it happens.</p>
+  </div>
+</div></section>
+
+<section style="background:var(--paper-2)"><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">An ecological knowledge graph from open sources</h2>
+  <p class="prose" style="max-width:80ch;margin-bottom:22px">Four open biodiversity resources are joined through Wikidata into one species graph with six interaction types: eats, preys on, has host, parasite of, pollinates and visits flowers of. A chain from a pictured species A through a recorded partner B to a trait of B becomes a question only when every recorded partner of A gives the same answer.</p>
+  <ol class="hopflow"><li><b>TreeOfLife-200M</b><span>538,972 species, up to 5 photos each</span></li><li><b>GBIF backbone</b><span>Names reconciled to accepted species</span></li><li><b>Wikidata</b><span>Links GBIF keys to the ids GloBI and TraitBank use</span></li><li><b>GloBI</b><span>1,696,463 interaction edges among 113,545 species</span></li><li><b>EOL TraitBank</b><span>1,107,365 trait values for 318,503 species</span></li></ol>
+</div></section>
+
+<section><div class="wrap twocol">
+  <div><h2 style="font-size:1.9rem;font-weight:800;margin-bottom:16px">Benchmark at a glance</h2>
+  <table class="facts">
+    <tr><th>Two-hop</th><td>19,547 questions over 9,314 pictured species, 37 traits and six interactions; 11,666 train, 2,051 validation and 5,830 test, split by species A</td></tr>
+    <tr><th>One-hop controls</th><td>70,872 questions over 36,402 species and 45 traits</td></tr>
+    <tr><th>Diagnostic set</th><td>3,993 test questions where A has one partner and both species have photos</td></tr>
+    <tr><th>Three-hop</th><td>Chains A to B to C; 395 with photos of A and C evaluated</td></tr>
+    <tr><th>Clean subset</th><td>14,734 of 18,288 two-hop questions with photos (80.6%) pass five rule-based filters from a label audit</td></tr>
+    <tr><th>Models</th><td>Twelve open VLMs from six families, 7B to 78B; six closed models from OpenAI and Anthropic; LoRA-tuned Qwen2.5-VL-7B and Qwen3-VL-32B</td></tr>
+  </table></div>
+  <div class="prose">
+    <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:16px">Construction rules</h2>
+    <p>A has at most 10 recorded partners, all sharing the trait value or numeric range, and each partner's TraitBank records agree at least 80% of the time. Numeric answers are three ranges at tertiles over all species with the trait.</p>
+    <p>Questions guessable from A's class are removed, and answers are balanced within wording groups, which cut a question-only baseline from 50.7% to 35.3%. Implausible-direction edges and extinct species are dropped.</p>
+  </div>
+</div></section>
+
+<section style="background:var(--paper-2)"><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">Closed book is near the wording baseline</h2>
+  <ol class="find prose" style="max-width:80ch">
+    <li><b>Open models barely beat the question wording.</b> Closed-book accuracy is 35.7 to 40.3%, against 35.3% for a baseline that sees only the wording and 32.1% for chance. Six closed models reach 45.6 to 51.1%, and with only the kind of organism they fall back to the baseline.</li>
+    <li><b>Two deficits.</b> Asked about B by name, open models reach 46.1 to 59.6% and closed models 68.4 to 72.2%, so trait knowledge is one limit. Supplying the partner adds 6.5 to 20.3 points for open models and 19.3 to 23.0 for closed ones, recovering a median 90% of the distance to asking about B.</li>
+    <li><b>Three hops stay near chance.</b> On 395 chains, accuracy is 31.4 to 38.5%. Supplying both links brings Qwen3-VL-32B to 52.4%.</li>
+  </ol>
+  <div style="margin-top:28px"><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/lh_forms.webp" alt="Every model, open or closed, answers the question about the partner far better than the question from the photo, and supplying the partner closes most of that gap. Diagnostic set of 3,993 questions." loading="lazy"><figcaption>Every model, open or closed, answers the question about the partner far better than the question from the photo, and supplying the partner closes most of that gap. Diagnostic set of 3,993 questions.</figcaption></figure></div>
+  <div style="margin-top:28px"><div class="rtab-wrap"><table class="rtab"><thead><tr><th>Model</th><th>Photo of A</th><th>Name of A</th><th>Kind only</th><th>Partner given</th><th>B by photo</th><th>B by name</th><th>GloBI route</th><th>Three-hop</th></tr></thead><tbody><tr><th>Qwen3-VL-32B</th><td>40.3</td><td>37.6</td><td>34.6</td><td>59.0</td><td>53.8</td><td>59.6</td><td>51.3</td><td>35.9</td></tr><tr><th>Qwen3-VL-8B</th><td>37.4</td><td>36.2</td><td>35.0</td><td>52.0</td><td>51.3</td><td>53.7</td><td>46.9</td><td>36.7</td></tr><tr><th>Qwen2.5-VL-72B</th><td>39.9</td><td>38.7</td><td>34.5</td><td>60.2</td><td>55.0</td><td>59.3</td><td>51.6</td><td>34.9</td></tr><tr><th>Qwen2.5-VL-7B</th><td>37.3</td><td>37.7</td><td>36.0</td><td>48.8</td><td>48.2</td><td>50.9</td><td>44.8</td><td>34.4</td></tr><tr><th>InternVL3-78B</th><td>38.9</td><td>39.0</td><td>34.1</td><td>58.5</td><td>52.4</td><td>59.5</td><td>49.6</td><td>35.4</td></tr><tr><th>InternVL3.5-38B</th><td>38.3</td><td>37.5</td><td>33.8</td><td>52.8</td><td>49.4</td><td>53.8</td><td>46.7</td><td>38.5</td></tr><tr><th>InternVL3.5-8B</th><td>36.7</td><td>36.5</td><td>35.2</td><td>47.5</td><td>44.7</td><td>47.7</td><td>43.4</td><td>35.7</td></tr><tr><th>Gemma-3-27B</th><td>39.1</td><td>37.9</td><td>35.8</td><td>55.1</td><td>52.9</td><td>57.6</td><td>48.9</td><td>31.4</td></tr><tr><th>Gemma-3-12B</th><td>37.0</td><td>35.9</td><td>34.3</td><td>51.4</td><td>49.7</td><td>54.8</td><td>45.9</td><td>37.7</td></tr><tr><th>Mistral-Small-3.1-24B</th><td>37.3</td><td>34.8</td><td>22.5</td><td>57.3</td><td>48.4</td><td>59.6</td><td>49.2</td><td>35.2</td></tr><tr><th>Llama-3.2-11B-Vision</th><td>35.7</td><td>36.9</td><td>33.7</td><td>42.2</td><td>44.4</td><td>49.1</td><td>40.1</td><td>31.9</td></tr><tr><th>LLaVA-OV-7B</th><td>37.7</td><td>37.1</td><td>36.8</td><td>44.7</td><td>46.0</td><td>46.1</td><td>42.8</td><td>35.4</td></tr><tr class="ft"><th>Qwen2.5-VL-7B + LoRA</th><td>45.5</td><td>41.3</td><td>38.4</td><td>58.5</td><td>60.1</td><td>59.8</td><td></td><td>41.5</td></tr><tr class="ft"><th>Qwen3-VL-32B + LoRA</th><td>46.3</td><td>44.1</td><td>38.7</td><td>65.2</td><td>60.6</td><td>63.7</td><td></td><td>45.1</td></tr><tr><th>GPT-6 Luna</th><td>45.6</td><td></td><td>35.3</td><td>68.6</td><td></td><td>68.4</td><td></td><td></td></tr><tr><th>GPT-6.1 Terra</th><td>48.9</td><td></td><td>34.6</td><td>69.9</td><td></td><td>69.6</td><td></td><td></td></tr><tr><th>GPT-6.2 Sol</th><td>50.5</td><td></td><td>34.8</td><td>69.8</td><td></td><td>70.4</td><td></td><td></td></tr><tr><th>GPT-6.2 Astra</th><td>51.1</td><td></td><td>35.1</td><td>72.2</td><td></td><td>72.2</td><td></td><td></td></tr><tr><th>Claude Sonnet 5.5</th><td>49.8</td><td></td><td>35.4</td><td>69.4</td><td></td><td>70.2</td><td></td><td></td></tr><tr><th>Claude Opus 5.5</th><td>50.0</td><td></td><td>35.5</td><td>71.1</td><td></td><td>71.6</td><td></td><td></td></tr><tr class="base"><th>Wording baseline</th><td>35.3</td><td>35.3</td><td>35.3</td><td>35.3</td><td>35.3</td><td>35.3</td><td>35.3</td><td></td></tr><tr class="base"><th>Chance</th><td>32.1</td><td>32.1</td><td>32.1</td><td>32.1</td><td>32.1</td><td>32.1</td><td>32.1</td><td>32.0</td></tr></tbody></table></div><p class="rnote">Accuracy (%) on the diagnostic set of 3,993 test questions; three-hop on 395 chains with photos. GloBI route: the graph followed from BioCLIP-2's top five predictions. Closed models were run on four forms. 95% Wilson intervals are at most ±1.6 points on the diagnostic set and ±4.8 on three-hop chains.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">The models hold both facts and fail to combine them</h2>
+  <ol class="find prose" style="max-width:80ch">
+    <li><b>The link probe.</b> On questions where a model names a recorded partner of A unprompted and knows B's trait, open models answer the two-hop question from A's name 56.1% of the time, against 79.8% when the partner is supplied, a gap of 23.7 points over 3,005 answers. GPT-6.2 Sol answers 82.7% against 95.6%.</li>
+    <li><b>Without both facts, accuracy is at the baseline.</b> On the other questions, two-hop accuracy from the name has a median of 36.0%.</li>
+    <li><b>Reasoning and fine-tuning do not close the gap.</b> Step-by-step reasoning adds 2.3 to 3.1 points, but the partner gap stays at 18.0 to 19.3. LoRA adds 8.2 and 6.0 points closed book, and the gap stays at 13.0 and 18.9. The gain is as large on partners never seen in training.</li>
+  </ol>
+  <div style="margin-top:28px;max-width:640px"><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/lh_link.webp" alt="Two-hop accuracy on the questions where the model names a recorded partner of A unprompted and answers the one-hop question about B. With both facts in hand, models answer far better when the partner is supplied than when they must use the partner they recalled." loading="lazy"><figcaption>Two-hop accuracy on the questions where the model names a recorded partner of A unprompted and answers the one-hop question about B. With both facts in hand, models answer far better when the partner is supplied than when they must use the partner they recalled.</figcaption></figure></div>
+  <div style="margin-top:28px;max-width:1000px"><div class="rtab-wrap"><table class="rtab"><thead><tr><th>Model</th><th>n</th><th>From A's name</th><th>From A's photo</th><th>Partner given</th><th>Gap</th></tr></thead><tbody><tr><th>GPT-6.2 Sol</th><td>1,098</td><td>82.7</td><td>69.4</td><td>95.6</td><td>12.9</td></tr><tr><th>Qwen2.5-VL-72B</th><td>366</td><td>57.7</td><td>56.0</td><td>90.7</td><td>33.1</td></tr><tr><th>Qwen3-VL-32B</th><td>410</td><td>53.7</td><td>53.7</td><td>86.8</td><td>33.2</td></tr><tr><th>InternVL3-78B</th><td>340</td><td>59.4</td><td>54.1</td><td>86.2</td><td>26.8</td></tr><tr><th>InternVL3.5-38B</th><td>244</td><td>58.6</td><td>49.2</td><td>82.8</td><td>24.2</td></tr><tr><th>Gemma-3-27B</th><td>301</td><td>56.8</td><td>47.2</td><td>80.4</td><td>23.6</td></tr><tr><th>Mistral-Small-3.1</th><td>210</td><td>48.1</td><td>41.4</td><td>79.0</td><td>31.0</td></tr><tr><th>Qwen3-VL-8B</th><td>233</td><td>59.7</td><td>51.5</td><td>76.8</td><td>17.2</td></tr><tr><th>Qwen2.5-VL-7B</th><td>207</td><td>65.2</td><td>54.6</td><td>74.9</td><td>9.7</td></tr><tr><th>InternVL3.5-8B</th><td>179</td><td>55.3</td><td>52.0</td><td>74.3</td><td>19.0</td></tr><tr><th>Gemma-3-12B</th><td>232</td><td>42.7</td><td>46.6</td><td>71.1</td><td>28.4</td></tr><tr><th>LLaVA-OV-7B</th><td>93</td><td>64.5</td><td>54.8</td><td>69.9</td><td>5.4</td></tr><tr><th>Llama-3.2-11B-V</th><td>190</td><td>56.3</td><td>38.9</td><td>57.9</td><td>1.6</td></tr><tr><th>Open models, pooled</th><td>3,005</td><td>56.1</td><td>50.5</td><td>79.8</td><td>23.7</td></tr></tbody></table></div><p class="rnote">The link probe: two-hop accuracy (%) on the questions where the model names a recorded partner of A unprompted and answers the one-hop question about B. Gap: partner given minus A's name.</p></div>
+</div></section>
+
+<section style="background:var(--paper-2)"><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">Graphs and agents recover the gap; text does not</h2>
+  <ol class="find prose" style="max-width:80ch">
+    <li><b>The GloBI route.</b> BioCLIP-2 identifies A for 55.4% of photos at top 1 and 70.9% at top 5, against at most 4.5% for general encoders. Following GloBI from its top five predictions reaches the true partner for 60.1% of questions and raises accuracy to 40.1 to 51.6%. Adding B's TraitBank record bounds the pipeline at 74.7 to 77.0%.</li>
+    <li><b>Agents need a plan.</b> Agents that choose their own lookups score 73.4% (Qwen3-VL-32B) and 62.1% (Qwen2.5-VL-72B); once they read B's record, they are right 98% of the time. With a one-paragraph plan that names no species, they score 76.4% and 79.0%, and Qwen2.5-VL-72B passes the fixed pipeline's 77.0%.</li>
+    <li><b>The interaction is rarely written down.</b> A's Wikipedia article names B for 9.7% of questions and never names the prey for preys-on questions. Wikipedia retrieval changes accuracy by −4.6 to 2.2 points, against 4.4 to 11.9 for the GloBI route.</li>
+    <li><b>Relatives fill some gaps.</b> With B's own record held out, the majority of trait values from B's genus or family reaches 52.4 to 53.2%, matching or beating eleven of the twelve open models.</li>
+  </ol>
+  <div style="margin-top:28px;max-width:720px"><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/lh_agents.webp" alt="Agents against the fixed route with the same tools: (a) accuracy, (b) share of questions where the agent&#x27;s calls reach the true partner B." loading="lazy"><figcaption>Agents against the fixed route with the same tools: (a) accuracy, (b) share of questions where the agent's calls reach the true partner B.</figcaption></figure></div>
+  <div style="margin-top:28px;max-width:1000px"><div class="rtab-wrap"><table class="rtab"><thead><tr><th>Model</th><th>Photo of A</th><th>GloBI route</th><th>Partner given</th><th>Agent</th><th>Route + B's record</th><th>Reached B</th><th>Right if reached</th></tr></thead><tbody><tr><th>Qwen3-VL-32B</th><td>40.3</td><td>51.3</td><td>59.0</td><td>73.4</td><td>76.6</td><td>55.8</td><td>98.1</td></tr><tr><th>+ one-paragraph plan</th><td>40.3</td><td>51.3</td><td>59.0</td><td>76.4</td><td>76.6</td><td>59.9</td><td>99.0</td></tr><tr><th>Qwen2.5-VL-72B</th><td>39.9</td><td>51.6</td><td>60.2</td><td>62.1</td><td>77.0</td><td>38.0</td><td>98.0</td></tr><tr><th>+ one-paragraph plan</th><td>39.9</td><td>51.6</td><td>60.2</td><td>79.0</td><td>77.0</td><td>64.8</td><td>98.9</td></tr></tbody></table></div><p class="rnote">Agents choose their own calls to the same tools the fixed route uses. Reached B: the agent's calls touched the true partner. Diagnostic set, %.</p></div>
+  <div class="twocol" style="margin-top:28px"><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/lh_ladder.webp" alt="The retrieval ladder: each step gives the model more of the chain. Gray lines are individual open models." loading="lazy"><figcaption>The retrieval ladder: each step gives the model more of the chain. Gray lines are individual open models.</figcaption></figure><figure class="plate" style="margin:0;"><img class="figimg" src="../assets/fig/lh_textgraph.webp" alt="Wikipedia passages barely move closed-book accuracy, while the GloBI route recovers much of the distance to the true partner. Dashed line: wording baseline." loading="lazy"><figcaption>Wikipedia passages barely move closed-book accuracy, while the GloBI route recovers much of the distance to the true partner. Dashed line: wording baseline.</figcaption></figure></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 style="font-size:1.9rem;font-weight:800;margin-bottom:8px">Label audit and clean subset</h2>
+  <ul class="prose" style="max-width:80ch">
+    <li>Errors concentrate in a few trait sources: one source records newborn and adult body masses under the same trait, so a bandicoot's median mass falls in the lowest range.</li>
+    <li>Five rules (wide numeric spread, values near a range boundary, migration pattern, plant prey, predicted links) keep 80.6% of two-hop questions with photos.</li>
+    <li>On the clean subset, no model's accuracy changes by more than 1.4 points on any form, and the order of models and forms is unchanged.</li>
+  </ul>
+</div></section>
+<section><div class="wrap"><h2 style="font-size:1.9rem;font-weight:800;margin-bottom:10px">Related work</h2><ol class="pubs"><li class="pub" data-f="conf first prep" data-title="PartialHop: A Multi-Hop QA Benchmark for Category-Level Evidence"><div class="meta"><span class="tag conf">KDD 2027</span><span class="tag review">In preparation</span><span class="tag first">First author</span></div><div><h3><a href="../PartialHop/">PartialHop: A Multi-Hop QA Benchmark for Category-Level Evidence</a></h3><div class="authors"><b>S M Rayeed</b>, Charles V. Stewart, Yao Ma</div><div class="vfull">In preparation for the KDD 2027 Datasets and Benchmarks Track</div><div class="linkrow"><a class="lk pp" href="../PartialHop/">Project page</a></div></div></li><li class="pub" data-f="workshop first review" data-title="CLADE: Category-Level Answering from Deficient Evidence in Retrieval-Augmented Language Models"><div class="meta"><span class="tag workshop">AAAI 2027 Workshop</span><span class="tag review">Under review</span><span class="tag first">First author</span></div><div><h3><a href="../CLADE/">CLADE: Category-Level Answering from Deficient Evidence in Retrieval-Augmented Language Models</a></h3><div class="authors"><b>S M Rayeed</b>, Charles V. Stewart, Yao Ma</div><div class="vfull">arXiv preprint, 2026. Under review at the AAAI 2027 NeuSymBridge Workshop</div><div class="linkrow"><a class="lk pp" href="../CLADE/">Project page</a><a class="lk" href="https://arxiv.org/abs/2611.14355">Paper</a><a class="lk" href="https://github.com/SMRayeed/CLADE">Code</a></div></div></li><li class="pub" data-f="conf first" data-title="How Finely Can Vision-Language Models See Biology? Bio-VQA: A Benchmark for Taxonomic, Morphological, Spatial and Individual Reasoning"><div class="meta"><span class="tag conf">WACV 2027</span><span class="tag first">First author</span></div><div><h3><a href="../Bio-VQA/">How Finely Can Vision-Language Models See Biology? Bio-VQA: A Benchmark for Taxonomic, Morphological, Spatial and Individual Reasoning</a></h3><div class="authors"><b>S M Rayeed</b>, Qian Ma, Charles V. Stewart, Yao Ma</div><div class="vfull">IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2027)</div><div class="linkrow"><a class="lk pp" href="../Bio-VQA/">Project page</a><a class="lk" href="https://arxiv.org/abs/2611.05559">Paper</a><a class="lk" href="https://github.com/Imageomics/Bio-VQA">Code</a></div></div></li></ol></div></section>
+</main>
+<footer><div class="wrap">
+<div>S M Rayeed, PhD student in Computer Science at Rensselaer Polytechnic Institute<br><a href="mailto:rayees@rpi.edu">rayees@rpi.edu</a></div>
+<nav aria-label="Footer"><a href="https://scholar.google.com/citations?user=Xv0o0F4AAAAJ">Google Scholar</a><a href="https://github.com/SMRayeed">GitHub</a><a href="https://www.linkedin.com/in/smrayeed/">LinkedIn</a><a href="https://orcid.org/0000-0001-7173-3429">ORCID</a><a href="../cv.pdf">CV</a></nav>
+</div></footer>
+<script src="../assets/js/site.js?v=1793765243" defer></script>
+</body>
+</html>
