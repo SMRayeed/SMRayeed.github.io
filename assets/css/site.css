@@ -554,3 +554,4 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 /* acceptance format tags */
 .tag.oral { background: #B4232C; color: #fff; }
 .tag.poster { background: #2F6DB5; color: #fff; }
+.feat .body > div:first-child, .srow .body > div:first-child { display: flex; gap: 6px; flex-wrap: wrap; }
