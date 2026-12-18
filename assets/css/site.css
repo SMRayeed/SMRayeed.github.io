@@ -550,3 +550,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 @media (max-width: 820px) { .theme-cols { grid-template-columns: 1fr; } }
 .theme-cols { align-items: stretch; }
 .tcol > :last-child { flex: 1; }
+
+/* acceptance format tags */
+.tag.oral { background: #B4232C; color: #fff; }
+.tag.poster { background: #2F6DB5; color: #fff; }

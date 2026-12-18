@@ -3,8 +3,8 @@
 
 Run daily by .github/workflows/scholar.yml. Also runs by hand from any machine:
     python3 scripts/update_scholar.py
-Uses only the standard library. On any failure the old file is kept and the
-script exits with status 0, so a blocked request never breaks the site.
+Uses only the standard library. On any failure the old file is kept, so a blocked request never breaks the
+site, and the script exits with status 1 so the failed run is visible.
 """
 import datetime, html, json, os, re, sys, time, urllib.request
 
@@ -77,10 +77,11 @@ def main():
         data = parse(fetch())
     except Exception as e:
         print(f"Scholar fetch failed, keeping the old file: {e}")
-        return 0
+        # Fail the run so the Actions tab shows it and GitHub sends a notice.
+        return 1
     if data["citations"]["all"] == 0 and os.path.exists(OUT):
         print("Parsed zero citations, keeping the old file.")
-        return 0
+        return 1
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(data, f, indent=1)
