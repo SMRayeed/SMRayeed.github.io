@@ -1,8 +1,6 @@
 name: Update Google Scholar stats
 
 on:
-  schedule:
-    - cron: "0 20 * * *"   # every day at 20:00 UTC = 3 PM New York time (EST; 4 PM during daylight saving)
   workflow_dispatch: {}     # "Run workflow" button in the Actions tab
   push:
     paths:
