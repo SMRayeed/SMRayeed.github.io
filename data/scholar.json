@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-18",
  "profile": "https://scholar.google.com/citations?user=Xv0o0F4AAAAJ",
  "since_label": "Since 2021",
  "citations": {
-  "all": 94,
-  "since": 94
+  "all": 95,
+  "since": 95
  },
  "h_index": {
   "all": 5,
@@ -33,7 +33,7 @@
   },
   {
    "year": 2026,
-   "citations": 53
+   "citations": 54
   }
  ],
  "publications": [
@@ -53,12 +53,12 @@
    "year": 2022
   },
   {
-   "title": "BeetleVerse: A study on taxonomic classification of ground beetles",
-   "cited_by": 7,
+   "title": "Fine-grained taxonomy with vision models: A benchmark on long-tailed and domain-adaptive classification",
+   "cited_by": 8,
    "year": 2025
   },
   {
-   "title": "Fine-grained taxonomy with vision models: A benchmark on long-tailed and domain-adaptive classification",
+   "title": "BeetleVerse: A study on taxonomic classification of ground beetles",
    "cited_by": 7,
    "year": 2025
   },
@@ -118,12 +118,12 @@
    "year": 2025
   },
   {
-   "title": "LABEL: Literature Asymmetry between Efficacy and Limits in Drug Knowledge and Language Models",
+   "title": "From collection trays to AI-ready data: An operational framework for automated batch entomological specimen processing",
    "cited_by": 0,
    "year": 2026
   },
   {
-   "title": "From collection trays to AI-ready data: An operational framework for automated batch entomological specimen processing",
+   "title": "LABEL: Literature Asymmetry between Efficacy and Limits in Drug Knowledge and Language Models",
    "cited_by": 0,
    "year": 2026
   },
