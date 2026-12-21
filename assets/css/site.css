@@ -555,3 +555,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .tag.oral { background: #B4232C; color: #fff; }
 .tag.poster { background: #2F6DB5; color: #fff; }
 .feat .body > div:first-child, .srow .body > div:first-child { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* news: same height as the About column, the rest scrolls */
+.about { align-items: stretch; }
+.news { display: flex; flex-direction: column; height: 0; min-height: 100%; }
+.news ol { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 10px; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+.news ol:focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
+@media (max-width: 900px) { .news { height: auto; min-height: 0; } .news ol { max-height: 420px; } }
