@@ -86,16 +86,14 @@ section{padding:96px 0;position:relative}
 .pill:hover{background:rgba(255,255,255,.12)}
 .pill b{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:.8rem;color:var(--forest)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tile{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:255/300;border:3px solid rgba(255,255,255,.9);cursor:pointer;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .2s}
-.tile:hover{transform:translateY(-3px) rotate(-.3deg)}
-.tile img{width:100%;height:100%;object-fit:cover;transition:filter .3s,transform .4s}
-.tile .ans{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:linear-gradient(180deg,rgba(15,42,34,0) 20%,rgba(15,42,34,.94) 78%);opacity:0;transition:opacity .25s}
-.tile .ans strong{font-size:1.5rem;font-weight:900;color:var(--gold);line-height:1.1}
-.tile .ans span{font-size:.95rem;color:rgba(255,255,255,.88);margin-top:4px}
-.tile .ans small{font-size:.8rem;color:rgba(255,255,255,.6);margin-top:6px}
-.tile.open .ans,.tile:hover .ans,.tile:focus-visible .ans{opacity:1}
-.tile.open img{transform:scale(1.04)}
-.tilehint{grid-column:1/-1;text-align:center;font-size:.9rem;color:rgba(255,255,255,.6)}
+.tile{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:255/300;border:3px solid rgba(255,255,255,.9);background:#1d3a30;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s;color:#fff;text-decoration:none}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile .tq{position:absolute;top:10px;right:10px;background:#1F5C45;color:#fff;font-weight:800;font-size:.98rem;padding:6px 13px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.tile .ttag{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;background:rgba(20,32,28,.88);color:#fff;font-weight:800;font-size:.98rem;padding:7px 14px;border-radius:999px;transition:background .2s,color .2s}
+.tile .ttag i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tile:hover .ttag,.tile:focus-visible .ttag{background:var(--gold);color:var(--forest)}
+.tile:hover .ttag i,.tile:focus-visible .ttag i{background:var(--forest)!important}
 .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:64px;border-top:1px solid rgba(255,255,255,.12)}
 .stat{padding:26px 10px 30px;border-right:1px solid rgba(255,255,255,.1);text-align:center}
 .stat:last-child{border-right:0}
@@ -117,28 +115,21 @@ section{padding:96px 0;position:relative}
 .tk p{margin:0;color:var(--muted);font-size:1rem}
 @media(max-width:860px){.takeaways{grid-template-columns:1fr}}
 
+.tile .tq{white-space:nowrap}
+@media(max-width:560px){.tile .tq,.tile .ttag{font-size:.8rem;padding:4px 9px;gap:6px}.tile .tq{top:7px;right:7px}.tile .ttag{left:7px;bottom:7px}.tile .ttag i{width:8px;height:8px}}
 /* talk */
 .talk{background:var(--forest);color:#fff}
 .talk .lead{color:rgba(255,255,255,.7)}
 .talk .kicker{color:var(--mint)}
-.player{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;align-items:start}
-.vidbox{border-radius:18px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.4);aspect-ratio:16/9}
+.vidbox{border-radius:18px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.4);aspect-ratio:16/9;max-width:1100px;margin:0 auto}
 .vidbox video{width:100%;height:100%;display:block;background:#000}
-.chapters{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:10px;max-height:min(70vh,560px);overflow:auto}
-.chap{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center;padding:8px;border-radius:12px;cursor:pointer;border:0;background:none;color:inherit;font-family:inherit;text-align:left;width:100%}
-.chap:hover{background:rgba(255,255,255,.06)}
-.chap.on{background:rgba(242,179,61,.14)}
-.chap img{border-radius:6px;aspect-ratio:16/9;object-fit:cover;width:86px}
-.chap b{display:block;font-size:.95rem;line-height:1.25}
-.chap small{color:rgba(255,255,255,.55);font-size:.82rem;font-variant-numeric:tabular-nums}
-.transcript{margin-top:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px 26px}
-.transcript .tlabel{font-size:.85rem;font-weight:700;color:var(--mint);margin-bottom:6px;display:flex;justify-content:space-between}
-.transcript p{font-size:1.15rem;margin:0;color:rgba(255,255,255,.9);min-height:3.4em}
-.prog{height:4px;background:rgba(255,255,255,.1);border-radius:4px;margin-top:16px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s linear}
-@media(max-width:960px){.player{grid-template-columns:1fr}.chapters{max-height:none;display:grid;grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.chapters{grid-template-columns:1fr}}
+.talk .sec-head{max-width:1100px;margin-left:auto;margin-right:auto}
 
+.bibtabs{display:flex;gap:8px;margin-bottom:12px}
+.bibtabs .chip{cursor:pointer;font-family:inherit}
+.bibtabs .chip.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.bibt[hidden]{display:none}
+.bibnote{color:var(--muted);margin-top:12px;font-size:1rem}
 /* components */
 .ctabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
 .ctab{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;font-weight:800;font-size:1.02rem;color:var(--ink);transition:all .15s}
@@ -293,23 +284,6 @@ table.lb td.rk{color:var(--muted);width:36px}
 .pviewer img{border-radius:10px;width:100%}
 .pviewer .zoomhint{position:absolute;right:28px;bottom:28px;background:var(--forest);color:#fff;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:999px;display:flex;gap:6px;align-items:center}
 .dlrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.deck{background:#fff;border-radius:22px;box-shadow:var(--sh);overflow:hidden}
-.deck .stage{position:relative;aspect-ratio:16/9;background:#F5F5F2}
-.deck .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
-.deck .navb{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(15,42,34,.85);color:#fff;font-size:1.4rem;cursor:pointer;display:grid;place-items:center}
-.deck .navb:hover{background:var(--forest)}
-.deck .prev{left:14px}.deck .next{right:14px}
-.deck .snum{position:absolute;top:14px;right:14px;background:rgba(15,42,34,.85);color:#fff;font-weight:700;font-size:.85rem;padding:5px 11px;border-radius:999px}
-.deck .notes{padding:22px 28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;border-top:1px solid var(--line)}
-.deck .notes p{margin:0;font-size:1.08rem;color:#2F3E39}
-.deck .notes small{display:block;font-weight:800;color:var(--c1);margin-bottom:4px;font-size:.85rem}
-.strip{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;background:#FAFAF7;border-top:1px solid var(--line)}
-.strip button{flex:none;border:2px solid transparent;border-radius:8px;padding:0;cursor:pointer;background:none;opacity:.6;transition:all .15s}
-.strip button.on{border-color:var(--gold);opacity:1}
-.strip button:hover{opacity:1}
-.strip img{width:120px;border-radius:6px;aspect-ratio:16/9;object-fit:cover}
-@media(max-width:700px){.deck .notes{grid-template-columns:1fr}}
-
 /* compare */
 .cmp{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
 .cmprow{display:grid;grid-template-columns:120px 1fr 60px repeat(4,26px);gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #EEF0EA;font-size:.95rem}
@@ -372,7 +346,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <a class="brand" href="#top">Bio-<span>VQA</span></a>
     <div class="navlinks" id="navlinks">
-      <a href="#overview">Overview</a><a href="#talk">Talk</a><a href="#components">Components</a><a href="#findings">Findings</a><a href="#quiz">Quiz</a><a href="#leaderboard">Leaderboard</a><a href="#demo">Explore</a><a href="#poster">Poster</a><a href="#slides">Slides</a><a href="#compare">Compare</a><a href="#cite">Cite</a>
+      <a href="#overview">Overview</a><a href="#talk">Talk</a><a href="#components">Components</a><a href="#findings">Findings</a><a href="#quiz">Quiz</a><a href="#leaderboard">Leaderboard</a><a href="#demo">Explore</a><a href="#poster">Poster</a><a href="#compare">Compare</a><a href="#cite">Cite</a>
     </div>
     <div class="navcta"><a class="btn gold" href="https://arxiv.org/abs/2611.05559">Paper</a></div>
   </div>
@@ -386,7 +360,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div>
         <span class="badge"><i></i>WACV 2027 · Orlando, Florida</span>
         <h1>Bio-<span>VQA</span></h1>
-        <p class="tag">How finely can AI <em>see biology?</em></p>
+        <p class="tag">How finely can VLMs <em>see biology?</em></p>
         <p class="full">How Finely Can Vision-Language Models See Biology? Bio-VQA: A Benchmark for Taxonomic, Morphological, Spatial and Individual Reasoning</p>
         <p class="authors">S M Rayeed, Qian Ma, Charles V. Stewart, Yao Ma</p>
         <p class="affil">Rensselaer Polytechnic Institute · Imageomics Institute</p>
@@ -404,12 +378,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <a class="pill" href="#components" data-comp="3"><b style="background:var(--coral)">4</b>Re-ID</a>
         </div>
       </div>
-      <div class="tiles" role="list">
-        <div class="tile" tabindex="0" role="listitem" aria-label="Traits example"><img src="assets/tile_traits.webp" alt="A blue bird on a branch, its crown circled"><div class="ans"><strong>Blue</strong><span>Find the bird, find its crown, read the color.</span><small>C2 · fine-grained attribute grounding</small></div></div>
-        <div class="tile" tabindex="0" role="listitem" aria-label="Taxonomy example"><img src="assets/tile_taxonomy.webp" alt="A jumping spider"><div class="ans"><strong>Evarcha hoyi</strong><span>Arthropoda › Arachnida › Araneae › Salticidae › Evarcha › hoyi</span><small>C1 · the 18-VLM mean falls to .123 at scientific name</small></div></div>
-        <div class="tile" tabindex="0" role="listitem" aria-label="Spatial example"><img src="assets/tile_spatial.webp" alt="A tray of beetles next to a scale bar"><div class="ans"><strong>31 beetles</strong><span>Only 1 of 18 models counts this tray exactly.</span><small>C3 · answers range from 7 to 37</small></div></div>
-        <div class="tile" tabindex="0" role="listitem" aria-label="Re-identification example"><img src="assets/tile_reid.webp" alt="Two photos of a Grevy's zebra"><div class="ans"><strong>Yes, same zebra</strong><span>Hip stripes and the shoulder chevron match.</span><small>C4 · individual re-identification</small></div></div>
-        <div class="tilehint">Hover or tap a photo to see the answer</div>
+      <div class="tiles">
+        <a class="tile" href="#components" data-comp="0"><img src="assets/hero_taxonomy.webp" alt="A jumping spider on a leaf"><span class="tq">Which species?</span><span class="ttag"><i style="background:var(--mint)"></i>Taxonomy</span></a>
+        <a class="tile" href="#components" data-comp="1"><img src="assets/hero_traits.webp" alt="A blue bird on a branch with its crown circled"><span class="tq">Crown color?</span><span class="ttag"><i style="background:var(--gold)"></i>Traits</span></a>
+        <a class="tile" href="#components" data-comp="2"><img src="assets/hero_spatial.webp" alt="A tray of pinned beetles next to a scale bar"><span class="tq">How many beetles?</span><span class="ttag"><i style="background:var(--cyan)"></i>Spatial</span></a>
+        <a class="tile" href="#components" data-comp="3"><img src="assets/hero_reid.webp" alt="Two photos of a Grevy's zebra"><span class="tq">Same zebra?</span><span class="ttag"><i style="background:var(--coral)"></i>Re-ID</span></a>
       </div>
     </div>
     <div class="stats">
@@ -448,19 +421,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="talk" class="talk">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="kicker"><i></i>WACV 2027 talk · 3 min 50 s</span><h2>Watch the talk</h2><p class="lead">Jump to any part with the chapters. The transcript follows along as it plays.</p></div>
+      <div><span class="kicker"><i></i>WACV 2027 talk</span><h2>Watch the talk</h2></div>
     </div>
-    <div class="player rv">
-      <div>
-        <div class="vidbox"><video id="vid" controls preload="metadata" poster="assets/thumbnail.jpg" playsinline><source src="assets/Bio-VQA_talk.mp4" type="video/mp4"></video></div>
-        <div class="transcript" aria-live="polite">
-          <div class="tlabel"><span id="tchap">Transcript</span><span id="ttime">0:00</span></div>
-          <p id="ttext"></p>
-          <div class="prog"><i id="tprog"></i></div>
-        </div>
-      </div>
-      <div class="chapters" id="chapters"></div>
-    </div>
+    <div class="vidbox rv"><video id="vid" controls preload="metadata" poster="assets/thumbnail.jpg" playsinline><source src="assets/Bio-VQA_talk.mp4" type="video/mp4"><track kind="captions" src="assets/Bio-VQA_talk.vtt" srclang="en" label="English"></video></div>
   </div>
 </section>
 
@@ -600,19 +563,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<!-- SLIDES -->
-<section id="slides" style="padding-top:20px">
-  <div class="wrap">
-    <div class="sec-head rv"><div><span class="kicker"><i></i>11 slides with speaker notes</span><h2>The slides</h2><p class="lead">Use the arrows, the thumbnails or your keyboard. Each slide can start the talk at that point.</p></div>
-      <div class="dlrow" style="margin:0"><a class="btn line" href="assets/Bio-VQA_slides.pdf" download>PDF</a><a class="btn line" href="assets/Bio-VQA_slides.pptx" download>PowerPoint</a></div></div>
-    <div class="deck rv" id="deck" tabindex="0" aria-label="Slide viewer">
-      <div class="stage"><img id="simg" alt=""><button class="navb prev" id="sprev" aria-label="Previous slide">‹</button><button class="navb next" id="snext" aria-label="Next slide">›</button><span class="snum" id="snum"></span></div>
-      <div class="notes"><div><small>Speaker notes</small><p id="snote"></p></div><button class="btn dark" id="splay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play from here</button></div>
-      <div class="strip" id="strip"></div>
-    </div>
-  </div>
-</section>
-
 <!-- COMPARE -->
 <section id="compare">
   <div class="wrap">
@@ -639,9 +589,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a class="rc" href="https://github.com/Imageomics/Bio-VQA"><span class="ic" style="background:var(--mint);color:var(--forest)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span><b>Code</b><span>Generators and scorers on GitHub</span></a>
       <a class="rc" href="https://huggingface.co/datasets/imageomics/Bio-VQA"><span class="ic" style="background:var(--cyan);color:var(--forest)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><b>Dataset</b><span>Hugging Face, with Bio-VQA-Lite</span></a>
       <div class="rc qrc"><img src="assets/qr.png" alt="QR code linking to this page"><b>Scan to share</b><span>smrayeed.github.io/Bio-VQA</span></div>
-      <a class="rc" href="#talk"><span class="ic" style="background:var(--coral);color:var(--forest)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b>Talk video</b><span>3 min 50 s, <span style="text-decoration:underline" onclick="event.preventDefault();location.href='assets/Bio-VQA_talk.mp4'">download MP4</span></span></a>
+      <a class="rc" href="#talk"><span class="ic" style="background:var(--coral);color:var(--forest)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b>Talk video</b><span><span style="text-decoration:underline" onclick="event.preventDefault();location.href='assets/Bio-VQA_talk.mp4'">download MP4</span></span></a>
       <a class="rc" href="assets/Bio-VQA_poster.pdf"><span class="ic" style="background:var(--gold);color:var(--forest)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><b>Poster</b><span>PDF, 48 × 24 in</span></a>
-      <a class="rc" href="assets/Bio-VQA_slides.pdf"><span class="ic" style="background:var(--mint);color:var(--forest)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><b>Slides</b><span>PDF and PowerPoint</span></a>
+      <a class="rc" href="assets/Bio-VQA_slides.pdf"><span class="ic" style="background:var(--mint);color:var(--forest)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><b>Slides</b><span>PDF</span></a>
       <a class="rc" href="https://wacv.thecvf.com/virtual/2027/poster/2578"><span class="ic" style="background:var(--cyan);color:var(--forest)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b>WACV virtual page</b><span>Paper 3034, poster 2578</span></a>
       <a class="rc" href="#demo"><span class="ic" style="background:var(--coral);color:var(--forest)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><b>Explore questions</b><span>1,000 items with all 18 answers</span></a>
       <a class="rc" href="#leaderboard"><span class="ic" style="background:var(--gold);color:var(--forest)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21V11M12 21V5M16 21v-7M4 21h16"/></svg></span><b>Leaderboard</b><span>18 models on 24 tasks</span></a>
@@ -659,12 +609,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="cite">
   <div class="wrap">
     <div class="sec-head rv"><div><span class="kicker"><i></i>BibTeX</span><h2>Cite Bio-VQA</h2></div></div>
-    <div class="bib rv"><button class="btn gold copy" id="copybib">Copy</button><code id="bibtext">@inproceedings{rayeed2027biovqa,
+    <div class="bibtabs rv" role="tablist"><button class="chip on" data-bib="0" role="tab">Paper</button><button class="chip" data-bib="1" role="tab">Dataset</button></div>
+    <div class="bib rv"><button class="btn gold copy" id="copybib">Copy</button><code class="bibt" id="bib0">@inproceedings{rayeed2027biovqa,
   title     = {How Finely Can Vision-Language Models See Biology? {Bio-VQA}: A Benchmark for Taxonomic, Morphological, Spatial and Individual Reasoning},
   author    = {Rayeed, S M and Ma, Qian and Stewart, Charles V. and Ma, Yao},
   booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
   year      = {2027}
+}</code><code class="bibt" id="bib1" hidden>@misc{rayeed2026biovqadata,
+  title        = {{Bio-VQA}: A Benchmark for Taxonomic, Morphological, Spatial and Individual Reasoning (Dataset)},
+  author       = {Rayeed, S M and Ma, Qian and Stewart, Charles V. and Ma, Yao},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/datasets/imageomics/Bio-VQA}}
 }</code></div>
+    <p class="bibnote">Please cite the paper when you use the benchmark, and the dataset when you use the data or Bio-VQA-Lite.</p>
   </div>
 </section>
 </main>
@@ -702,7 +660,6 @@ function animNums(root){root.querySelectorAll('[data-to]').forEach(b=>{const to=
 $$('.rr').forEach(r=>{const c=r.closest('.card');c.onIn=()=>animNums(c)});
 
 /* hero tiles */
-$$('.tile').forEach(t=>{t.addEventListener('click',()=>t.classList.toggle('open'));t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.classList.toggle('open')}})});
 
 /* nav active */
 const secs=$$('main section[id]');const links=$$('#navlinks a');
@@ -710,18 +667,6 @@ const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links
 secs.forEach(s=>nio.observe(s));
 addEventListener('scroll',()=>$('#toTop').classList.toggle('on',scrollY>900),{passive:true});
 $('#toTop').onclick=()=>scrollTo({top:0});
-
-/* talk */
-const TIMES=[0,24.8,43.27,65.3,80.6,95.57,109.6,138.13,173.5,199.53,212];
-const TITLES=['Introduction','C1 · Taxonomic reasoning','C2 · Attribute grounding','C3 · Spatial reasoning','C4 · Re-identification','Bio-VQA at a glance','Accuracy falls with finer ranks','Left and right on the body','Near, but not on, the truth','Strong models, far from the ceiling','Takeaways'];
-const vid=$('#vid'),chaps=$('#chapters');
-const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-TITLES.forEach((t,i)=>{const b=document.createElement('button');b.className='chap';b.innerHTML=`<img src="assets/slide-${String(i+1).padStart(2,'0')}-t.webp" alt="" loading="lazy"><span><b>${t}</b><small>${mmss(TIMES[i])}</small></span>`;b.onclick=()=>{vid.currentTime=TIMES[i]+.05;vid.play()};chaps.appendChild(b)});
-let curChap=-1;
-function onTime(){const t=vid.currentTime;let i=0;for(let k=0;k<TIMES.length;k++)if(t>=TIMES[k])i=k;$('#ttime').textContent=mmss(t)+' / 3:50';
-  const end=i+1<TIMES.length?TIMES[i+1]:230;$('#tprog').style.width=((t-TIMES[i])/(end-TIMES[i])*100)+'%';
-  if(i!==curChap){curChap=i;$$('.chap').forEach((c,k)=>c.classList.toggle('on',k===i));$('#tchap').textContent=(i+1)+'. '+TITLES[i];$('#ttext').textContent=NOTES[i];const c=$$('.chap')[i];if(!vid.paused)c.scrollIntoView({block:'nearest',behavior:'smooth'})}}
-vid.addEventListener('timeupdate',onTime);onTime();
 
 /* components */
 const CDATA=[
@@ -750,7 +695,7 @@ CDATA.forEach((d,i)=>{const c=COMP[i];
   cpanels.appendChild(p)});
 function selComp(i){$$('.ctab').forEach((t,k)=>t.setAttribute('aria-selected',k===i));$$('.cpanel').forEach((p,k)=>p.classList.toggle('on',k===i))}
 selComp(0);
-$$('.pill[data-comp]').forEach(p=>p.addEventListener('click',()=>selComp(+p.dataset.comp)));
+$$('.pill[data-comp],.tile[data-comp]').forEach(p=>p.addEventListener('click',()=>selComp(+p.dataset.comp)));
 
 /* leaderboard data */
 const COLS=[['phylum',0],['class',0],['order',0],['family',0],['genus',0],['epithet',0],['sci. name',0],['common',0],['salience',1],['morphology',1],['localization',1],['naming',1],['count',2],['rel. count',2],['abs. dist.',2],['rel. dist.',2],['localize',2],['rel. pos.',2],['viewpoint',2],['OCR',2],['d′',3],['acc',3]];
@@ -848,14 +793,6 @@ const byName=n=>LB.find(r=>r.name===n);
   $('#mgrid').innerHTML=cur.ans.map((a,i)=>`<div class="m ${a[1]?'ok':'no'}"><span>${data.models[i].name}</span><em title="${String(a[0]).replace(/"/g,'&quot;')}">${a[0]}</em></div>`).join('');$('#dres').classList.add('on')}
  $('#dcheck').onclick=check;$('#dnext').onclick=next;$('#dinput').onkeydown=e=>{if(e.key==='Enter')check()}})();
 
-/* slides */
-(function(){let s=0;const N=11,strip=$('#strip');
- for(let i=0;i<N;i++){const b=document.createElement('button');b.innerHTML=`<img src="assets/slide-${String(i+1).padStart(2,'0')}-t.webp" alt="Slide ${i+1}" loading="lazy">`;b.onclick=()=>go(i);strip.appendChild(b)}
- function go(i){s=(i+N)%N;$('#simg').src=`assets/slide-${String(s+1).padStart(2,'0')}.webp`;$('#simg').alt='Slide '+(s+1)+': '+TITLES[s];$('#snum').textContent=(s+1)+' / '+N;$('#snote').textContent=NOTES[s];[...strip.children].forEach((b,k)=>b.classList.toggle('on',k===s));strip.children[s].scrollIntoView({block:'nearest',inline:'nearest'})}
- $('#sprev').onclick=()=>go(s-1);$('#snext').onclick=()=>go(s+1);$('#deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(s+1);if(e.key==='ArrowLeft')go(s-1)});
- $('#simg').addEventListener('click',()=>openZoom($('#simg').src));$('#simg').style.cursor='zoom-in';
- $('#splay').onclick=()=>{vid.currentTime=TIMES[s]+.05;document.getElementById('talk').scrollIntoView();vid.play()};go(0)})();
-
 /* compare */
 (function(){const B=[['General',[['MMBench',3.0e3,'○○●○'.split('')],['BLINK',3.8e3,'––●●'.split('')],['CV-Bench',2.6e3,'––○●'.split('')],['AVA-Bench',218e3,'––●●'.split('')]]],['Biology',[['J-EDI QA',0.1e3,'●–––'.split('')],['PlantExpertVQA',765e3,'○●––'.split('')],['VLM4Bio',469e3,'●●––'.split('')]]],['',[['Bio-VQA',1.86e6,'●●●●'.split('')]]]];
  const lg=v=>Math.log10(v),lo=2,hi=6.5,lab=v=>v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(v<1e4?1:0)+'K':v;
@@ -886,7 +823,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeZoom()});
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z)openZoom(z.dataset.zoom)});
 
 /* copy bibtex */
-$('#copybib').onclick=()=>{navigator.clipboard.writeText($('#bibtext').textContent).then(()=>{$('#copybib').textContent='Copied';setTimeout(()=>$('#copybib').textContent='Copy',1600)})};
+let bibI=0;$$('.bibtabs .chip').forEach(c=>c.onclick=()=>{bibI=+c.dataset.bib;$$('.bibtabs .chip').forEach(x=>x.classList.toggle('on',x===c));$$('.bibt').forEach((x,k)=>x.hidden=k!==bibI)});
+$('#copybib').onclick=()=>{navigator.clipboard.writeText($('#bib'+bibI).textContent).then(()=>{$('#copybib').textContent='Copied';setTimeout(()=>$('#copybib').textContent='Copy',1600)})};
 </script>
 </body>
 </html>

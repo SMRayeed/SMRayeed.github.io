@@ -1,0 +1,273 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.595
+Hi everyone, I'm Rayeed from RPI.
+
+2
+00:00:02.615 --> 00:00:07.666
+Quick question about this photo: what color is the bird's crown?
+
+3
+00:00:07.686 --> 00:00:09.488
+Easy for us, it's blue.
+
+4
+00:00:09.508 --> 00:00:15.747
+But a model has to find the bird, then find its crown, and then read the color.
+
+5
+00:00:15.767 --> 00:00:21.452
+So we asked: how finely can vision-language models actually see biology?
+
+6
+00:00:21.472 --> 00:00:24.780
+And we built Bio-VQA around that question.
+
+7
+00:00:24.800 --> 00:00:27.243
+Bio-VQA tests four components.
+
+8
+00:00:27.263 --> 00:00:29.377
+The first one is taxonomy.
+
+9
+00:00:29.397 --> 00:00:36.026
+We show one image and ask for every rank, from phylum all the way down to species
+
+10
+00:00:36.046 --> 00:00:37.996
+epithet and common name.
+
+11
+00:00:38.016 --> 00:00:43.250
+This component covers 10 organism groups and over 3,400 species.
+
+12
+00:00:43.270 --> 00:00:49.232
+The second component is fine-grained attributes on birds, built on the CUB dataset
+
+13
+00:00:49.252 --> 00:00:50.180
+from Caltech.
+
+14
+00:00:50.200 --> 00:00:51.931
+Look at this flycatcher.
+
+15
+00:00:51.951 --> 00:00:52.879
+Head pattern?
+
+16
+00:00:52.899 --> 00:00:53.463
+Crested.
+
+17
+00:00:53.483 --> 00:00:54.557
+Breast pattern?
+
+18
+00:00:54.577 --> 00:00:54.994
+Solid.
+
+19
+00:00:55.014 --> 00:00:56.964
+And which wing can you see?
+
+20
+00:00:56.984 --> 00:01:00.101
+The bird faces left, so it's the left wing.
+
+21
+00:01:00.121 --> 00:01:03.165
+Keep this left and right question in mind.
+
+22
+00:01:03.185 --> 00:01:05.280
+It comes back in the results.
+
+23
+00:01:05.300 --> 00:01:08.432
+The third component is spatial reasoning.
+
+24
+00:01:08.452 --> 00:01:14.275
+It spans eight tasks, like counting, size, distance, position and viewpoint.
+
+25
+00:01:14.295 --> 00:01:16.890
+How many beetles are on this tray?
+
+26
+00:01:16.910 --> 00:01:17.735
+Thirty-one.
+
+27
+00:01:17.755 --> 00:01:20.119
+Which way is this zebra facing?
+
+28
+00:01:20.139 --> 00:01:20.580
+Right.
+
+29
+00:01:20.600 --> 00:01:24.131
+The fourth and last component is re-identification.
+
+30
+00:01:24.151 --> 00:01:26.289
+Here are two photos of a zebra.
+
+31
+00:01:26.309 --> 00:01:28.518
+Is this the same animal in both?
+
+32
+00:01:28.538 --> 00:01:32.765
+Check the stripes on the hip and the chevron on the shoulder.
+
+33
+00:01:32.785 --> 00:01:35.550
+They match, so yes, it's the same zebra.
+
+34
+00:01:35.570 --> 00:01:42.978
+All in, that's 1.86 million questions, 217 thousand images and 24 tasks.
+
+35
+00:01:42.998 --> 00:01:49.580
+We tested 18 open models, from about 4 to 38 billion parameters.
+
+36
+00:01:49.600 --> 00:01:51.187
+So what did we find?
+
+37
+00:01:51.207 --> 00:01:52.795
+This is the big one.
+
+38
+00:01:52.815 --> 00:01:56.170
+Accuracy collapses as the ranks get finer.
+
+39
+00:01:56.190 --> 00:02:02.197
+The average model goes from 0.72 at phylum down to 0.12 at scientific name.
+
+40
+00:02:02.217 --> 00:02:03.564
+That's one sixth.
+
+41
+00:02:03.584 --> 00:02:07.903
+The specialist model, BioCLIP-2, holds up much better.
+
+42
+00:02:07.923 --> 00:02:12.806
+The gap is small at class, but it doubles by scientific name.
+
+43
+00:02:12.826 --> 00:02:15.297
+So the models know it's a bird.
+
+44
+00:02:15.317 --> 00:02:18.110
+They just don't know which species.
+
+45
+00:02:18.130 --> 00:02:23.163
+Here's where models really struggle: left versus right.
+
+46
+00:02:23.183 --> 00:02:28.767
+This warbler faces right, so its right wing faces the camera.
+
+47
+00:02:28.787 --> 00:02:30.604
+Ten models say left.
+
+48
+00:02:30.624 --> 00:02:36.668
+This vireo faces left, so its right eye and right wing are hidden.
+
+49
+00:02:36.688 --> 00:02:41.629
+Thirteen models still say all three parts are visible.
+
+50
+00:02:41.649 --> 00:02:48.978
+Across the benchmark, 17 of 18 models are no better than guessing on left versus
+
+51
+00:02:48.998 --> 00:02:49.530
+right.
+
+52
+00:02:49.550 --> 00:02:53.480
+This is one of our most important findings.
+
+53
+00:02:53.500 --> 00:02:57.478
+Spatial answers are close, but not quite right.
+
+54
+00:02:57.498 --> 00:03:00.370
+Remember the tray with 31 beetles?
+
+55
+00:03:00.390 --> 00:03:03.007
+Only one model gets it exactly.
+
+56
+00:03:03.027 --> 00:03:08.452
+The answers range from 7 to 37, and several models say 30 or 32.
+
+57
+00:03:08.472 --> 00:03:10.238
+Close, but not exact.
+
+58
+00:03:10.258 --> 00:03:13.470
+And this whale shark is swimming left.
+
+59
+00:03:13.490 --> 00:03:17.298
+Only two models say left, and five say right.
+
+60
+00:03:17.318 --> 00:03:19.510
+That's the exact opposite.
+
+61
+00:03:19.530 --> 00:03:23.123
+One good sign: a strong model is strong everywhere.
+
+62
+00:03:23.143 --> 00:03:28.012
+The top three models stay in the top five across all four components.
+
+63
+00:03:28.032 --> 00:03:31.980
+But even the best models are still far from the ceiling.
+
+64
+00:03:32.000 --> 00:03:38.656
+So the bottom line: today's models see coarse biology, not fine-grained detail.
+
+65
+00:03:38.676 --> 00:03:41.783
+And bigger models alone won't fix it.
+
+66
+00:03:41.803 --> 00:03:47.107
+The paper, code and data are all public, just scan the QR code.
+
+67
+00:03:47.127 --> 00:03:49.388
+Come find us at the poster.
+
+68
+00:03:49.408 --> 00:03:49.980
+Thanks!
