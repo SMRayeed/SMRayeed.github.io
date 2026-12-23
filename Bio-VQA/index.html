@@ -117,6 +117,30 @@ section{padding:96px 0;position:relative}
 
 .tile .tq{white-space:nowrap}
 @media(max-width:560px){.tile .tq,.tile .ttag{font-size:.8rem;padding:4px 9px;gap:6px}.tile .tq{top:7px;right:7px}.tile .ttag{left:7px;bottom:7px}.tile .ttag i{width:8px;height:8px}}
+.exrow{margin:0 0 12px}.exlab{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.exchips{display:flex;flex-wrap:wrap;gap:6px}
+.exchip{font:inherit;font-size:.9rem;font-weight:600;padding:5px 12px;border-radius:999px;border:1.5px solid transparent;background:var(--cl);color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.exchip:hover{border-color:var(--cc)}.exchip.on{background:var(--cc);color:#fff}
+.exchip:focus-visible,.exopt:focus-visible,.exshow:focus-visible{outline:2px solid var(--cc);outline-offset:2px}
+.cpanel .cimg.exon{scroll-margin-top:80px}
+@media(max-width:900px){.eximg{min-height:0}}
+.exhint{font-size:.88rem;color:var(--muted);margin:2px 0 20px}
+.cpanel .cimg.exon{cursor:default;align-items:stretch;padding:0;background:#F6F7F3}
+.exview{display:flex;flex-direction:column;width:100%}
+.eximg{background:#13241E;display:flex;align-items:center;justify-content:center;min-height:260px;max-height:420px;overflow:hidden}
+.eximg img{max-width:100%;max-height:420px;object-fit:contain;display:block}
+.exbody{padding:20px 24px 24px;border-top:4px solid var(--cc)}
+.exkick{font-weight:800;font-size:.9rem}
+.exqa{margin-top:10px}.exq{font-weight:700;font-size:1.05rem;margin:0 0 8px;color:var(--ink)}
+.exopts{display:flex;flex-wrap:wrap;gap:6px}
+.exopt,.exshow{font:inherit;font-size:.92rem;padding:6px 12px;border-radius:10px;border:1.5px solid #D9DDD5;background:#fff;cursor:pointer;color:var(--ink)}
+.exopt:hover:not(:disabled),.exshow:hover{border-color:var(--cc)}
+.exopt.right{background:#DDF3E8;border-color:#23946F;color:#0F5A40;font-weight:700}.exopt.wrong{background:#FBE3DD;border-color:#D1533A;color:#8E2F1C}
+.exa{margin:8px 0 0;font-size:.95rem;color:var(--muted)}.exa b{color:var(--ink)}
+.exa[hidden],.exshow[hidden]{display:none}
+.exnav{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.exnav button{font:inherit;font-weight:700;font-size:.9rem;padding:7px 14px;border-radius:999px;cursor:pointer;border:1.5px solid var(--cc);background:#fff;color:var(--ink)}
+.exnav .exmore{background:var(--cc);color:#fff}
 /* talk */
 .talk{background:var(--forest);color:#fff}
 .talk .lead{color:rgba(255,255,255,.7)}
@@ -286,17 +310,18 @@ table.lb td.rk{color:var(--muted);width:36px}
 .dlrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 /* compare */
 .cmp{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
-.cmprow{display:grid;grid-template-columns:120px 1fr 60px repeat(4,26px);gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #EEF0EA;font-size:.95rem}
+.cmprow{display:grid;grid-template-columns:128px 1fr 52px 44px 34px repeat(4,28px);gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #EEF0EA;font-size:.95rem}
 .cmprow .cb{height:16px;border-radius:5px;background:#C9CFC6;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
 .cmprow.us{font-weight:800}
 .cmprow.us .cb{background:linear-gradient(90deg,var(--c1),var(--gold))}
 .cmprow .mk{text-align:center;font-weight:900}
+.cmprow .nm{text-align:right;color:var(--muted);font-size:.88rem}.cmprow.us .nm{color:var(--ink)}
 .cmprow .mk.full{color:var(--c1)}.cmprow .mk.part{color:#A8B0A6}.cmprow .mk.none{color:#D5D9D2}
 .cmphead{font-size:.8rem;color:var(--muted);font-weight:700}
 .cmpgroup{font-size:.8rem;color:var(--muted);font-weight:800;margin:12px 0 2px}
 .cmp>.card{min-width:0}
-@media(max-width:900px){.cmp{grid-template-columns:1fr}.cmprow{grid-template-columns:96px 1fr 50px repeat(4,22px)}}
-@media(max-width:560px){.card{padding:20px}.cmprow{grid-template-columns:82px 1fr 44px repeat(4,18px);gap:6px;font-size:.85rem}.cpanel .cbody{padding:22px}}
+@media(max-width:900px){.cmp{grid-template-columns:1fr}.cmprow{grid-template-columns:110px 1fr 48px 40px 30px repeat(4,24px)}}
+@media(max-width:560px){.card{padding:20px}.cmprow{grid-template-columns:78px 1fr 40px 34px 22px repeat(4,16px);gap:5px;font-size:.78rem}.cmprow .nm{font-size:.74rem}.cpanel .cbody{padding:22px}}
 
 /* resources */
 .res{background:var(--forest);color:#fff}
@@ -671,30 +696,62 @@ $('#toTop').onclick=()=>scrollTo({top:0});
 /* components */
 const CDATA=[
  {title:'Hierarchical taxonomic reasoning',img:'../assets/fig/biovqa_c1.webp',q:[['890K','questions'],['100K','images'],['3,403','species'],['10','organismal groups']],
-  tasks:['Phylum','Class','Order','Family','Genus','Species epithet','Scientific name','Common name (open)','Common name (4 options)'],
+  rows:[['Organismal groups',[['Amphibians','d:tax-000111'],['Angiosperms','d:tax-000002'],['Arachnids','d:tax-000015'],['Birds','d:tax-000079'],['Bryophytes','d:tax-000020'],['Fish','d:tax-000069'],['Gymnosperms','d:tax-000118'],['Insects','d:tax-000019'],['Mammals','d:tax-000113'],['Reptiles','d:tax-000068']]],['Question at each rank',[['Phylum','d:tax-000050'],['Class','d:tax-000023'],['Order','d:tax-000069'],['Family','d:tax-000019'],['Genus','d:tax-000044'],['Species epithet','d:tax-000068'],['Scientific name','d:tax-000113'],['Common name (open)','d:tax-000079'],['Common name (4 options)','d:tax-000111']]]],
   text:'One image is asked its identity at every rank, from phylum down to common name, plus a four-way multiple-choice common name. Images come from TreeOfLife-200M across 10 organismal groups, 2,311 genera and 626 families.',
   find:['Accuracy falls to one sixth','Exact match falls from .725 at phylum to .123 at scientific name. BioCLIP-2\'s lead over the best VLM grows from 1.2× at class to 2× at scientific name.']},
  {title:'Fine-grained attribute grounding',img:'../assets/fig/biovqa_c2.webp',q:[['824K','questions'],['23.6K','images'],['4','tasks'],['CUB','200-2011 birds']],
-  tasks:['Naming','Relative salience','Morphological traits','Anatomical localization'],
+  rows:[['Tasks',[['Naming','f:naming'],['Relative salience','f:salience'],['Morphological traits','f:morph'],['Anatomical localization','f:aloc']]]],
   text:'Naming, the most visible trait, color, pattern and shape of parts, and visually prompted localization: which part is marked, and which side of the body faces the camera.',
   find:['Traits yes, sides no','Models do best on morphological attributes (.574) and worst on anatomical localization (.370). 17 of 18 are at or below chance on left versus right.']},
  {title:'Quantitative spatial reasoning',img:'../assets/fig/biovqa_c3.webp',q:[['133K','questions'],['78K','images'],['8','tasks'],['8','source datasets']],
-  tasks:['Counting','Relative count','Absolute distance','Relative distance','Localization','Relative position','Viewpoint','OCR (control)'],
+  rows:[['Tasks',[['Counting','f:count'],['Relative count','f:relcount'],['Absolute distance','f:absdist'],['Relative distance','f:reldist'],['Localization','f:sloc'],['Relative position','f:relpos'],['Viewpoint','f:view'],['OCR (control)','f:ocr']]]],
   text:'Counting and relative counting, size and distance against a scale bar, relative position, viewpoint and localization, with OCR as a negative control. Sources include WAID, Bees, 2018-NEON-Beetles, DePondFi and GZCD.',
   find:['Close, but not exact','Count agreement averages .695, yet exact counts never exceed .242. Relative position stays at chance, and OCR correlates with none of the spatial tasks.']},
  {title:'Individual re-identification',img:'assets/slide-05.webp',q:[['15K','image pairs'],['5','species'],['3','pairing conditions'],["d′",'signal detection']],
-  tasks:['Zebra','Hyena','Leopard','Whale shark','Beluga','Easy · random · adversarial'],
-  text:'Two sightings side by side: is this the same individual animal? Five catalogs (WhaleSharkID, BelugaID, HyenaID, LeopardID, GZCD) under easy, random and adversarial pairing, scored with d′ and criterion c so that always answering yes cannot win.',
+  rows:[['Species',[['Grevy\'s zebra','d:reid-000017'],['Hyena','d:reid-000075'],['Leopard','d:reid-000040'],['Whale shark','d:reid-000028'],['Beluga','d:reid-000060']]]],
+  text:'Two sightings side by side: is this the same individual animal? Five catalogs (WhaleSharkID, BelugaID, HyenaID, LeopardID, GZCD) under easy, random and hard pairing, scored with d′ and criterion c so that always answering yes cannot win.',
   find:['Resemblance, not identity','MegaDescriptor reaches d′ .733 on Grevy\'s zebra against a VLM mean of .391. Models answer yes more often as pairs get harder.']}
 ];
 const ctabs=$('#ctabs'),cpanels=$('#cpanels');
 CDATA.forEach((d,i)=>{const c=COMP[i];
   const tb=document.createElement('button');tb.className='ctab';tb.setAttribute('role','tab');tb.style.color=c.hex;tb.innerHTML=`<b style="background:${c.hex}">${c.k}</b><span style="color:var(--ink)">${c.n}</span>`;tb.onclick=()=>selComp(i);ctabs.appendChild(tb);
   const p=document.createElement('div');p.className='cpanel';p.setAttribute('role','tabpanel');
-  p.innerHTML=`<div class="cimg" data-zoom="${d.img}"><img src="${d.img}" alt="${d.title}" loading="lazy"></div><div class="cbody"><span class="ctag" style="background:${c.hex}">${c.k}</span><h3>${d.title}</h3><div class="cq">${d.q.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><p>${d.text}</p><ul class="tasklist">${d.tasks.map(t=>`<li style="background:${c.l}">${t}</li>`).join('')}</ul><div class="finding" style="border-color:${c.hex}"><b>${d.find[0]}</b><p>${d.find[1]}</p></div></div>`;
+  p.innerHTML=`<div class="cimg" data-zoom="${d.img}"><img src="${d.img}" alt="${d.title}" loading="lazy"></div><div class="cbody"><span class="ctag" style="background:${c.hex}">${c.k}</span><h3>${d.title}</h3><div class="cq">${d.q.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><p>${d.text}</p>${d.rows.map(r=>`<div class="exrow"><span class="exlab">${r[0]}</span><div class="exchips">${r[1].map(t=>`<button class="exchip" style="--cc:${c.hex};--cl:${c.l}" data-ex="${t[1]}">${t[0]}</button>`).join('')}</div></div>`).join('')}<p class="exhint">Click any tag to see a real question from Bio-VQA.</p><div class="finding" style="border-color:${c.hex}"><b>${d.find[0]}</b><p>${d.find[1]}</p></div></div>`;
   cpanels.appendChild(p)});
 function selComp(i){$$('.ctab').forEach((t,k)=>t.setAttribute('aria-selected',k===i));$$('.cpanel').forEach((p,k)=>p.classList.toggle('on',k===i))}
 selComp(0);
+
+/* component examples */
+const FX={
+ naming:{img:'assets/ex/c2_naming.webp',qs:[{q:'What type of bird is this?',ch:['Waxwing','Nutcracker','Waterthrush','Grebe','Gull'],a:'Gull'},{q:'What kind of gull is this?',a:'California Gull'}]},
+ salience:{img:'assets/ex/c2_salience.webp',qs:[{q:'Which is the most prominently visible physical trait of the bird in this image?',ch:['bill color: black','underparts color: white','primary color: green','breast color: red','eye color: white'],a:'breast color: red'}],more:x=>x.task==='attribute'&&/prominently/.test(x.q)},
+ morph:{img:'assets/ex/c2_morph.webp',qs:[{q:'What is the breast pattern of this bird?',ch:['spotted','solid','striped','multi-colored'],a:'solid'},{q:'What is the head pattern of this bird?',ch:['eyeline','crested','eyering','malar','masked'],a:'crested'},{q:'What is the bill color of this bird?',ch:['white','yellow','black','pink','brown'],a:'black'}],more:x=>x.task==='attribute'&&/^What is the/.test(x.q)},
+ aloc:{img:'assets/ex/c2_loc.webp',qs:[{q:'What is the body part of this bird marked with the yellow dot?',ch:['beak','breast','left leg','left eye','left wing'],a:'beak'},{q:'Which of the eyes of the bird are visible?',ch:['left','right','both','none'],a:'right'},{q:'Which of the legs of the bird are visible?',ch:['left','right','both','none'],a:'both'}],more:x=>x.task==='attribute'&&!/prominently/.test(x.q)&&/visible|marked/.test(x.q)},
+ count:{img:'assets/ex/c3_plate.webp',qs:[{q:'How many beetles are in this image?',a:'11'}],more:x=>x.task==='counting'},
+ relcount:{img:'assets/ex/c3_relcount.webp',qs:[{q:'Which of the 4 images contains the most beetles?',ch:['Image A (top-left)','Image B (top-right)','Image C (bottom-left)','Image D (bottom-right)'],a:'Image B (top-right)'}],more:x=>x.task==='relcount'},
+ absdist:{img:'assets/ex/c3_absdist.webp',qs:[{q:'What is the elytra width (red line with white border) in cm, measured against the scale bar (blue line with green border)?',a:'0.497 cm'}]},
+ reldist:{img:'assets/ex/c3_reldist.webp',qs:[{q:'Which beetle has the largest elytral length?',ch:['Beetle A (red)','Beetle B (blue)','Beetle C (green)','Beetle D (white)'],a:'Beetle D (white)'}],more:x=>x.task==='relsize'},
+ sloc:{img:'assets/ex/c3_loc.webp',qs:[{q:'Provide the bounding box coordinates of the zebra in this image.',a:'[854, 819, 3009, 2322]'}]},
+ relpos:{img:'assets/ex/c3_plate.webp',qs:[{q:'Where is the beetle in the blue box located with respect to the beetle in the red box?',a:'Top-right'}],more:x=>x.task==='relpos'},
+ view:{img:'assets/ex/c3_viewpoint.webp',qs:[{q:'What is the viewpoint of the hyena?',a:'left'}],more:x=>x.task==='viewpoint'},
+ ocr:{img:'assets/ex/c3_plate.webp',qs:[{q:'What is the barcode text?',a:'A00000012435'}]}};
+let DEMO=null;const demo=()=>DEMO||(DEMO=fetch('demo/items.json').then(r=>r.json()));
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function qHTML(x){return `<div class="exqa"><p class="exq">${esc(x.q)}</p>${x.ch?`<div class="exopts">${x.ch.map(o=>`<button class="exopt" data-a="${x.a===o?1:0}">${esc(o)}</button>`).join('')}</div>`:`<button class="exshow">Show answer</button>`}<p class="exa" hidden>Answer: <b>${esc(x.a)}</b></p></div>`}
+function showEx(panel,key,chip,demoFilter){const box=panel.querySelector('.cimg');const i=[...$$('.cpanel')].indexOf(panel);const c=COMP[i];
+ panel.querySelectorAll('.exchip').forEach(b=>b.classList.toggle('on',b===chip));
+ const render=(img,qs,more,label)=>{box.removeAttribute('data-zoom');box.classList.add('exon');box.style.setProperty('--cc',c.hex);
+  box.innerHTML=`<div class="exview"><div class="eximg"><img src="${img}" alt="${esc(label)} example"></div><div class="exbody"><span class="exkick" style="color:${c.hex}">${esc(label)}</span>${qs.map(qHTML).join('')}<div class="exnav"><button class="exback">Back to overview</button>${more?'<button class="exmore">Another example</button>':''}</div></div></div>`;
+  box.querySelector('.exback').onclick=e=>{e.stopPropagation();resetEx(panel)};
+  if(box.getBoundingClientRect().top<70)box.scrollIntoView({block:'start',behavior:'smooth'});
+  const m=box.querySelector('.exmore');if(m)m.onclick=e=>{e.stopPropagation();demo().then(D=>{const xs=D.items.filter(more);const x=xs[Math.floor(Math.random()*xs.length)];render('demo/'+x.img,[{q:x.q,ch:x.choices,a:x.gold}],more,label)})}};
+ const [t,k]=key.split(':'),label=chip.textContent;
+ if(t==='f'){const f=FX[k];render(f.img,f.qs,f.more,label)}
+ else demo().then(D=>{const x=D.items.find(y=>y.id===k);const more=x.task==='reid'?(y=>y.task==='reid'):null;render('demo/'+x.img,[{q:x.task==='reid'?'Is the animal on the left the same individual as the animal on the right?':x.q,ch:x.choices,a:x.gold}],more,label)})}
+function resetEx(panel){const box=panel.querySelector('.cimg'),d=CDATA[[...$$('.cpanel')].indexOf(panel)];box.classList.remove('exon');box.setAttribute('data-zoom',d.img);box.innerHTML=`<img src="${d.img}" alt="${d.title}">`;panel.querySelectorAll('.exchip').forEach(b=>b.classList.remove('on'))}
+document.addEventListener('click',e=>{const ch=e.target.closest('.exchip');if(ch){showEx(ch.closest('.cpanel'),ch.dataset.ex,ch);return}
+ const o=e.target.closest('.exopt');if(o){const qa=o.closest('.exqa');if(qa.dataset.done)return;qa.dataset.done=1;qa.querySelectorAll('.exopt').forEach(b=>{b.disabled=true;if(b.dataset.a==='1')b.classList.add('right')});if(o.dataset.a!=='1')o.classList.add('wrong');qa.querySelector('.exa').hidden=false;return}
+ const s=e.target.closest('.exshow');if(s){s.hidden=true;s.closest('.exqa').querySelector('.exa').hidden=false}});
 $$('.pill[data-comp],.tile[data-comp]').forEach(p=>p.addEventListener('click',()=>selComp(+p.dataset.comp)));
 
 /* leaderboard data */
@@ -794,13 +851,14 @@ const byName=n=>LB.find(r=>r.name===n);
  $('#dcheck').onclick=check;$('#dnext').onclick=next;$('#dinput').onkeydown=e=>{if(e.key==='Enter')check()}})();
 
 /* compare */
-(function(){const B=[['General',[['MMBench',3.0e3,'○○●○'.split('')],['BLINK',3.8e3,'––●●'.split('')],['CV-Bench',2.6e3,'––○●'.split('')],['AVA-Bench',218e3,'––●●'.split('')]]],['Biology',[['J-EDI QA',0.1e3,'●–––'.split('')],['PlantExpertVQA',765e3,'○●––'.split('')],['VLM4Bio',469e3,'●●––'.split('')]]],['',[['Bio-VQA',1.86e6,'●●●●'.split('')]]]];
+(function(){const B=[['General',[['MMBench',3.0e3,'3.0K','—','xoox'],['BLINK',3.8e3,'7.4K','—','xovx'],['CV-Bench',2.6e3,'2.6K','—','xovx'],['AVA-Bench',218e3,'218K','—','xvvx']]],['Biology',[['J-EDI QA',0.1e3,'0.1K','1','vxxx'],['PlantExpertVQA',765e3,'151K','1','ovxx'],['VLM4Bio',469e3,'30K','3','vvxx']]],['',[['Bio-VQA (ours)',1.86e6,'217K','10','vvvv']]]];
+ const G={v:['✓','full','primary task family'],o:['○','part','appears incidentally'],x:['✗','none','absent']};
  const lg=v=>Math.log10(v),lo=2,hi=6.5,lab=v=>v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(v<1e4?1:0)+'K':v;
- let h=`<div class="cmprow cmphead"><span>Benchmark</span><span>Questions (log scale)</span><span></span><span class="mk" title="Taxonomic">Tax</span><span class="mk" title="Attribute">Att</span><span class="mk" title="Spatial">Spa</span><span class="mk" title="Individual identity">Ind</span></div>`;
- B.forEach(([g,rows])=>{if(g)h+=`<div class="cmpgroup">${g}</div>`;rows.forEach(r=>{h+=`<div class="cmprow ${r[0]==='Bio-VQA'?'us':''}"><span>${r[0]}</span><div><div class="cb" data-w="${(lg(r[1])-lo)/(hi-lo)*100}"></div></div><span>${lab(r[1])}</span>${r[2].map(m=>`<span class="mk ${m==='●'?'full':m==='○'?'part':'none'}">${m}</span>`).join('')}</div>`})});
- h+=`<p class="cap" style="margin-top:12px">● primary task family, ○ appears incidentally, – absent.</p>`;
+ let h=`<div class="cmprow cmphead"><span>Benchmark</span><span>QA pairs (log scale)</span><span></span><span class="nm" title="Images">Img.</span><span class="nm" title="Organismal groups">Grp.</span><span class="mk" title="Taxonomic">Tax</span><span class="mk" title="Attribute">Att</span><span class="mk" title="Spatial">Spa</span><span class="mk" title="Individual identity">Ind</span></div>`;
+ B.forEach(([g,rows])=>{if(g)h+=`<div class="cmpgroup">${g}</div>`;rows.forEach(r=>{h+=`<div class="cmprow ${r[0].startsWith('Bio-VQA')?'us':''}"><span>${r[0]}</span><div><div class="cb" data-w="${(lg(r[1])-lo)/(hi-lo)*100}"></div></div><span>${lab(r[1])}</span><span class="nm">${r[2]}</span><span class="nm">${r[3]}</span>${r[4].split('').map((m,k)=>`<span class="mk ${G[m][1]}" title="${['Taxonomic','Attribute','Spatial','Individual identity'][k]}: ${G[m][2]}">${G[m][0]}</span>`).join('')}</div>`})});
+ h+=`<p class="cap" style="margin-top:12px">✓ primary task family, ○ appears incidentally, ✗ absent. Img. counts images and Grp. counts organismal groups. Only Bio-VQA covers individual identity.</p>`;
  const el=$('#cmp');el.innerHTML='<h3 style="margin-bottom:14px">The largest and broadest biological VQA benchmark</h3>'+h;el.onIn=()=>el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');
- const IN=[['C1','Hierarchical taxonomic reasoning','9 tasks','100,000 images','890,000 questions','TreeOfLife-200M'],['C2','Fine-grained attribute grounding','4 tasks','23,576 images','824,104 questions','CUB-200-2011'],['C3','Quantitative spatial reasoning','8 tasks','78,139 images','132,504 questions','8 datasets'],['C4','Individual re-identification','3 conditions','15,000 pairs','15,000 questions','5 ID catalogs']];
+ const IN=[['C1','Hierarchical taxonomic reasoning','9 tasks','100,000 images','890,000 questions','TreeOfLife-200M'],['C2','Fine-grained attribute grounding','4 tasks','23,576 images','824,104 questions','CUB-200-2011'],['C3','Quantitative spatial reasoning','8 tasks','78,139 images','132,504 questions','8 datasets'],['C4','Individual re-identification','3 conditions','15,000 images','15,000 questions','5 ID catalogs']];
  $('#inside').innerHTML=IN.map((r,i)=>`<div style="display:grid;grid-template-columns:44px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #EEF0EA"><b style="background:${COMP[i].hex};color:#fff;border-radius:10px;display:grid;place-items:center;height:36px">${r[0]}</b><div><b>${r[1]}</b><div style="color:var(--muted);font-size:.92rem">${r.slice(2).join(' · ')}</div></div></div>`).join('');
  const SC=[['Wu-Palmer','Taxonomic distance and synonym-aware match','#23946F'],['CAGS','Chance-adjusted graded score, human-validated','#C2850E'],['CAS, IoU','Count agreement and lift over the floor','#1A8BAE'],["d′ and c",'Signal detection: skill apart from bias','#D1533A']];
  $('#scoring').innerHTML=SC.map(s=>`<div style="border-radius:12px;padding:12px 14px;background:${s[2]}14;border:1.5px solid ${s[2]}40"><b style="color:${s[2]}">${s[0]}</b><div style="font-size:.9rem;color:var(--muted)">${s[1]}</div></div>`).join('')})();
