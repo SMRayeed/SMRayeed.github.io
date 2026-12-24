@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "profile": "https://scholar.google.com/citations?user=Xv0o0F4AAAAJ",
  "since_label": "Since 2021",
  "citations": {
-  "all": 97,
-  "since": 97
+  "all": 98,
+  "since": 98
  },
  "h_index": {
   "all": 5,
@@ -33,7 +33,7 @@
   },
   {
    "year": 2026,
-   "citations": 56
+   "citations": 57
   }
  ],
  "publications": [
@@ -44,7 +44,7 @@
   },
   {
    "title": "Optimizing image capture for computer vision\u2010powered taxonomic identification and trait recognition of biodiversity specimens",
-   "cited_by": 20,
+   "cited_by": 21,
    "year": 2025
   },
   {
