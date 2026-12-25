@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "profile": "https://scholar.google.com/citations?user=Xv0o0F4AAAAJ",
  "since_label": "Since 2021",
  "citations": {
-  "all": 98,
-  "since": 98
+  "all": 99,
+  "since": 99
  },
  "h_index": {
   "all": 5,
@@ -33,7 +33,7 @@
   },
   {
    "year": 2026,
-   "citations": 57
+   "citations": 58
   }
  ],
  "publications": [
@@ -73,6 +73,11 @@
    "year": 2025
   },
   {
+   "title": "Identifying and Resolving Pitfalls of Knowledge-Based VQA Benchmarks: Auditing, Repairing, and Augmenting",
+   "cited_by": 3,
+   "year": 2026
+  },
+  {
    "title": "GZCD: Grevy\u2019s Zebra Census Dataset",
    "cited_by": 3,
    "year": 2026
@@ -89,11 +94,6 @@
   },
   {
    "title": "CLADE: Category-Level Answering from Deficient Evidence in Retrieval-Augmented Language Models",
-   "cited_by": 2,
-   "year": 2026
-  },
-  {
-   "title": "Identifying and Resolving Pitfalls of Knowledge-Based VQA Benchmarks: Auditing, Repairing, and Augmenting",
    "cited_by": 2,
    "year": 2026
   },
