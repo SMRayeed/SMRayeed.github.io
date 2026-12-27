@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "profile": "https://scholar.google.com/citations?user=Xv0o0F4AAAAJ",
  "since_label": "Since 2021",
  "citations": {
-  "all": 99,
-  "since": 99
+  "all": 100,
+  "since": 100
  },
  "h_index": {
   "all": 5,
@@ -33,7 +33,7 @@
   },
   {
    "year": 2026,
-   "citations": 58
+   "citations": 59
   }
  ],
  "publications": [
@@ -54,7 +54,7 @@
   },
   {
    "title": "Fine-grained taxonomy with vision models: A benchmark on long-tailed and domain-adaptive classification",
-   "cited_by": 8,
+   "cited_by": 9,
    "year": 2025
   },
   {
