@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "profile": "https://scholar.google.com/citations?user=Xv0o0F4AAAAJ",
  "since_label": "Since 2021",
  "citations": {
-  "all": 100,
-  "since": 100
+  "all": 98,
+  "since": 98
  },
  "h_index": {
   "all": 5,
@@ -29,11 +29,11 @@
   },
   {
    "year": 2025,
-   "citations": 31
+   "citations": 30
   },
   {
    "year": 2026,
-   "citations": 59
+   "citations": 58
   }
  ],
  "publications": [
@@ -103,17 +103,7 @@
    "year": 2026
   },
   {
-   "title": "Carabidae Beetle Processing Pipeline",
-   "cited_by": 1,
-   "year": 2025
-  },
-  {
    "title": "Animal Re-Identification via Multiview Spatio-Temporal Track Clustering",
-   "cited_by": 1,
-   "year": 2025
-  },
-  {
-   "title": "Hawaii-beetles",
    "cited_by": 1,
    "year": 2025
   },
@@ -128,7 +118,17 @@
    "year": 2026
   },
   {
+   "title": "Carabidae Beetle Processing Pipeline",
+   "cited_by": 0,
+   "year": 2025
+  },
+  {
    "title": "2018-NEON-beetles",
+   "cited_by": 0,
+   "year": 2025
+  },
+  {
+   "title": "Hawaii-beetles",
    "cited_by": 0,
    "year": 2025
   }
