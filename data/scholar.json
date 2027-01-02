@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "profile": "https://scholar.google.com/citations?user=Xv0o0F4AAAAJ",
  "since_label": "Since 2022",
  "citations": {
-  "all": 98,
-  "since": 98
+  "all": 99,
+  "since": 99
  },
  "h_index": {
   "all": 5,
@@ -68,6 +68,11 @@
    "year": 2026
   },
   {
+   "title": "BeetleFlow: An Integrative Deep Learning Pipeline for Beetle Image Processing",
+   "cited_by": 4,
+   "year": 2025
+  },
+  {
    "title": "Mind the (Data) Gap: Evaluating Vision Systems in Small Data Applications",
    "cited_by": 4,
    "year": 2025
@@ -81,11 +86,6 @@
    "title": "GZCD: Grevy\u2019s Zebra Census Dataset",
    "cited_by": 3,
    "year": 2026
-  },
-  {
-   "title": "BeetleFlow: An Integrative Deep Learning Pipeline for Beetle Image Processing",
-   "cited_by": 3,
-   "year": 2025
   },
   {
    "title": "Mind the gap: Evaluating vision systems in small data applications",
